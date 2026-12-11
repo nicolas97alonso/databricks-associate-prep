@@ -22,7 +22,7 @@ tags: [databricks, notes, platform]
 
 - **Databricks account** = control plane + serverless compute.
 - **Customer account** = classic compute + the **workspace storage**: a default cloud storage, created with and tied to the workspace, that holds system data.
-- Your data and VMs stay in your own cloud account.
+- Classic compute VMs and customer-managed cloud storage reside in the customer account; serverless compute runs in the Databricks-managed compute plane.
 - Older material says **data plane** for the compute plane. (UNVERIFIED: current docs say only "compute plane" and don't mention a rename.)
 
 > [!info] Azure resource groups (not on the exam)
@@ -109,7 +109,7 @@ Rule: no schema change → `INSERT OVERWRITE`. Schema change → `CREATE OR REPL
 
 ## Unity Catalog object model
 
-- **Metastore**: top-level container, **one per region**, paired with a default storage. Workspaces are **assigned** to it (set up in the account console by an admin; Azure subscriptions from Nov 2023 get one by default).
+- **Metastore**: top-level container, **one per region**, with optional metastore-level managed storage. Workspaces are **assigned** to it (set up in the account console by an admin; Azure subscriptions from Nov 2023 get one by default).
 - **Catalog** → **schema** (same thing as database; say schema) → **tables, views, volumes, functions**. Tables and volumes are **managed** or **external**.
 - Also at metastore level: **storage credential**, **external location**, **service credential**, **connection**, and the Delta Sharing objects **share, recipient, provider**.
 - Legacy workspaces also show a catalog called **`hive_metastore`** (old per-workspace metastore). Recommended: **Unity Catalog**; DBFS + Hive metastore is legacy.
@@ -131,7 +131,7 @@ CREATE EXTERNAL VOLUME IF NOT EXISTS gizmobox.landing.operational_data
 
 SELECT current_metastore(), current_catalog();   -- is the workspace on UC? which catalog is in use?
 ```
-- **`MANAGED LOCATION`** on a catalog or schema = where its managed tables and volumes are stored. Without it, the schema inherits the catalog's location, and the catalog inherits the metastore's.
+- **`MANAGED LOCATION`** on a catalog or schema = where its managed tables and volumes are stored. Without it, the schema inherits the catalog's location, and the catalog inherits the metastore's if configured. If no metastore-level managed storage exists, specify a managed location when creating a standard catalog. [Docs](https://learn.microsoft.com/en-us/azure/databricks/catalogs/create-catalog).
 - Managed table files go under `<managed location>/__unitystorage/...` in folders named by **IDs**, not by table name. `DESCRIBE EXTENDED t` shows the real path.
 - An external volume's files are read as `/Volumes/<catalog>/<schema>/<volume>/...`.
 
