@@ -56,7 +56,7 @@ Python:
 (spark.readStream
   .format("cloudFiles")                                  # = Auto Loader
   .option("cloudFiles.format", "json")                   # file format
-  .option("cloudFiles.useNotifications", "true")         # file notification mode (default: directory listing)
+  .option("cloudFiles.useManagedFileEvents", "true")     # requires file events enabled on the external location
   .option("cloudFiles.schemaLocation", "/Volumes/.../_schema")  # where the inferred schema is stored
   .option("cloudFiles.inferColumnTypes", "true")         # infer real types, not all strings
   .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
@@ -81,7 +81,7 @@ AS SELECT * FROM STREAM read_files('<dir_path>', format => '<file_type>');
 - **Best for: near real-time / large-scale** ingestion.
 - Sources: ADLS, S3, GCS, DBFS. Formats: JSON, CSV, XML, PARQUET, AVRO, ORC, TEXT, BINARYFILE.
 
-**File detection modes:** **directory listing** (default) or **file notification** (`cloudFiles.useNotifications = true`, uses cloud notification services instead of listing).
+**File detection modes:** **directory listing** or **file notification**. Notification mode has two implementations: classic notifications (`cloudFiles.useNotifications = true`) and recommended managed file events (`cloudFiles.useManagedFileEvents = true`, requires file events enabled on the external location). Do not combine these options. Discovery order is not guaranteed. [Docs](https://learn.microsoft.com/en-us/azure/databricks/ingestion/cloud-object-storage/auto-loader/file-detection-modes).
 
 **Why Auto Loader over the plain file stream source:** **efficient file detection** (notifications instead of listing), **scales**, handles **schema evolution**. Recommended inside Declarative Pipelines.
 
