@@ -35,7 +35,7 @@ To read a table you need privileges **at every level**:
 | Table / view | **`SELECT`** | — (to **write**: `MODIFY` **+ `SELECT`**) |
 | Function | `EXECUTE` | — |
 
-- **Inheritance**: a privilege granted on a catalog or schema applies to **everything below it**, now and in the future. `GRANT SELECT ON SCHEMA s` → all tables in `s`. `ALL PRIVILEGES` at a level = everything at and below it.
+- **Inheritance**: an inheritable privilege granted on a catalog or schema applies to **applicable descendant securables**, now and in the future. `GRANT SELECT ON SCHEMA s` → all tables in `s`. `ALL PRIVILEGES` expands to applicable privileges at that level and descendants, subject to the exclusions below.
 - **`MODIFY`** = insert, update, delete (and `MERGE`) in one privilege. Writing also needs **`SELECT`** on the table, plus `USE CATALOG` + `USE SCHEMA`. `MODIFY` can't be granted on a foreign table (read-only).
 - `CREATE CATALOG` is a **metastore**-level privilege.
 - Privileges are **additive** across a user's groups. `REVOKE` from one group removes only that grant: the user keeps access if **another group** they belong to has it, or if it is granted at a **higher level** (schema/catalog), or if they **own** the object. `USE SCHEMA` alone never gives `SELECT`.
