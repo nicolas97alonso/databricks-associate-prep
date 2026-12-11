@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "C1-Q1",
+    "section": "§2",
+    "question": "Using the _metadata column, which metadata can be extracted from input files?",
+    "answer": "File name, file modification time, and file path",
+    "wrong": [
+      "Only the file content and its inferred schema",
+      "File checksum, compression codec, and total row count",
+      "File owner, file permissions, and file size"
+    ],
+    "explanation": "**File name, file modification time, and file path** ✅\n(Not permissions, not file content/schema.)",
+    "note": ""
+  },
+  {
+    "id": "C1-Q2",
+    "section": "§3",
+    "question": "Which layer stores cleaned and filtered data ready for downstream consumption?",
+    "answer": "Silver",
+    "wrong": [
+      "Platinum",
+      "Gold",
+      "Bronze"
+    ],
+    "explanation": "**Silver** ✅ · Bronze=raw, Gold=aggregations.",
+    "note": ""
+  },
+  {
+    "id": "C1-Q3",
+    "section": "§2",
+    "question": "How is Partner Connect commonly used when ingesting data?",
+    "answer": "To set up partner ingestion tools that load external data into Databricks",
+    "wrong": [
+      "To replace Unity Catalog as the governance layer for all partner-sourced data",
+      "To train machine learning models on data hosted by partners",
+      "To export Databricks tables out to partner systems for reporting"
+    ],
+    "explanation": "**To configure and launch partner ingestion tools that load data from external systems into Databricks** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q4",
+    "section": "§3",
+    "question": "Primary focus of data in the Gold layer?",
+    "answer": "Business-level aggregations",
+    "wrong": [
+      "Row-level cleansing and dedup",
+      "Raw events exactly as received",
+      "Temporary staging files"
+    ],
+    "explanation": "**Business-level aggregations** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q5",
+    "section": "§2",
+    "question": "Lakeflow Connect Managed Connectors are fully managed by whom?",
+    "answer": "The Databricks platform",
+    "wrong": [
+      "The cloud provider",
+      "The source system vendor",
+      "The customer's own team"
+    ],
+    "explanation": "**Databricks** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q6",
+    "section": "§2",
+    "question": "Recommended destination for synchronizing ingested data pipelines?",
+    "answer": "A Unity Catalog catalog and schema",
+    "wrong": [
+      "The DBFS root of the workspace",
+      "The local disk of the driver node",
+      "A raw external storage path outside UC"
+    ],
+    "explanation": "**Unity Catalog (catalog and schema)** ✅ · not DBFS/external/local.",
+    "note": ""
+  },
+  {
+    "id": "C1-Q7",
+    "section": "§2",
+    "question": "Recommended alternative to legacy COPY INTO for incremental ingestion (Auto Loader) from cloud storage?",
+    "answer": "CREATE STREAMING TABLE with STREAM read_files",
+    "wrong": [
+      "INSERT OVERWRITE TABLE from a directory path",
+      "COPY INTO with COPY_OPTIONS ('force' = 'true')",
+      "CREATE TABLE AS SELECT from read_files"
+    ],
+    "explanation": "**CREATE STREAMING TABLE SQL** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q8",
+    "section": "§2",
+    "question": "Purpose of the Ingestion Gateway in the database ingestion flow?",
+    "answer": "Connecting to the source database to extract its data",
+    "wrong": [
+      "Encrypting data at rest in the lakehouse",
+      "Writing transformed data to the Gold layer",
+      "Scheduling the downstream pipeline"
+    ],
+    "explanation": "**Connecting to the source database** ✅ ·",
+    "note": ""
+  },
+  {
+    "id": "C1-Q9",
+    "section": "§2",
+    "question": "For incremental batch ingestion, COPY INTO achieves efficiency by…?",
+    "answer": "Skipping files that were already loaded",
+    "wrong": [
+      "Reprocessing every file on every run",
+      "Deleting source files after loading them",
+      "Streaming records with a continuous trigger"
+    ],
+    "explanation": "**Skipping previously loaded files** ✅ (idempotent)",
+    "note": ""
+  },
+  {
+    "id": "C1-Q10",
+    "section": "§2",
+    "question": "Which ingestion method re-processes all records every run?",
+    "answer": "Batch",
+    "wrong": [
+      "Streaming",
+      "Incremental batch",
+      "Micro-batch"
+    ],
+    "explanation": "**Batch** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q11",
+    "section": "§2",
+    "question": "What table type does CTAS create by default?",
+    "answer": "Delta table",
+    "wrong": [
+      "Temporary view",
+      "Plain Parquet table",
+      "External CSV table"
+    ],
+    "explanation": "**Delta table** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q12",
+    "section": "§2",
+    "question": "Purpose of the rescued data column?",
+    "answer": "To capture values that don't match the target table schema",
+    "wrong": [
+      "To record which user or job ran each ingestion load",
+      "To store a checksum for every ingested source file",
+      "To hold primary keys used for deduplicating rows"
+    ],
+    "explanation": "**To handle records that don't match the schema of the target table** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q13",
+    "section": "§2",
+    "question": "MERGE that auto-handles new columns in source not in target?",
+    "answer": "MERGE WITH SCHEMA EVOLUTION INTO target t USING source s ON t.id=s.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;",
+    "wrong": [
+      "MERGE INTO target t USING source s ON t.id=s.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;",
+      "MERGE WITH SCHEMA ENFORCEMENT INTO target t USING source s ON t.id=s.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;",
+      "MERGE INTO target t USING source s ON t.id=s.id WITH SCHEMA EVOLUTION WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;"
+    ],
+    "explanation": "**`MERGE WITH SCHEMA EVOLUTION INTO target t USING source s ON t.id=s.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;`** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q14",
+    "section": "§3",
+    "question": "In Medallion, the Bronze layer is intended for…?",
+    "answer": "Raw data, ingested as is",
+    "wrong": [
+      "ML feature serving",
+      "Cleansed, filtered entities",
+      "Aggregated business metrics"
+    ],
+    "explanation": "**Raw data ingestion** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q15",
+    "section": "§2",
+    "question": "Key benefit of Lakeflow Connect for ingestion?",
+    "answer": "Scalable, simplified ingestion from many sources",
+    "wrong": [
+      "Custom Spark code written for each source",
+      "Support limited to streaming sources only",
+      "Removes the need for Unity Catalog governance entirely"
+    ],
+    "explanation": "**It provides scalable and simplified ingestion from various data sources** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q16",
+    "section": "§2",
+    "question": "JSON string column; want nested queries, schema evolution, good performance as usage grows. Best approach?",
+    "answer": "Store it as VARIANT and query the nested fields directly as needed",
+    "wrong": [
+      "Keep it as STRING and parse it with regex at query time",
+      "Flatten it into hundreds of fixed columns at ingest",
+      "Store it as BINARY and decode it in every query"
+    ],
+    "explanation": "**Store the column using the VARIANT data type and query nested fields as needed** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q17",
+    "section": "§2",
+    "question": "CTAS is best suited for what kind of ingestion?",
+    "answer": "One-time, ad-hoc ingestion of smaller datasets",
+    "wrong": [
+      "Continuous incremental ingestion",
+      "Exactly-once streaming ingestion",
+      "Change data capture ingestion"
+    ],
+    "explanation": "**One-time, ad-hoc ingestion** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q18",
+    "section": "§2",
+    "question": "Auto Loader automatically supports which capability as new columns appear?",
+    "answer": "Schema evolution",
+    "wrong": [
+      "Time travel",
+      "Liquid clustering",
+      "Z-ordering"
+    ],
+    "explanation": "**Schema evolution** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q19",
+    "section": "§2",
+    "question": "Files already in cloud storage vs data in external DB/SaaS: which connectors?",
+    "answer": "Standard for cloud storage files; Managed for external DBs/SaaS",
+    "wrong": [
+      "Managed for cloud storage files; Standard for external DBs/SaaS",
+      "Upload Files for cloud storage files; Standard for external DBs/SaaS",
+      "Managed for both cloud storage files and external DBs/SaaS"
+    ],
+    "explanation": "**Standard connectors for data already in cloud storage, Managed connectors for external systems** ✅",
+    "note": ""
+  },
+  {
+    "id": "C1-Q20",
+    "section": "§2",
+    "question": "read_files() config for ;-delimited CSV with header, schema, and malformed capture?",
+    "answer": "format => \"csv\", sep => \";\", header => true, schema => \"order_id BIGINT, customer_email STRING, order_total DECIMAL(10,2)\", rescuedDataColumn => \"_rescued_data\"",
+    "wrong": [
+      "format => \"csv\", delimiter => \";\", header => true, schema => \"order_id BIGINT, customer_email STRING, order_total DECIMAL(10,2)\", rescuedDataColumn => \"_rescued_data\"",
+      "format => \"csv\", sep => \";\", headers => true, schema => \"order_id BIGINT, customer_email STRING, order_total DECIMAL(10,2)\", rescueColumn => \"_rescued_data\"",
+      "format => \"csv\", separator => \";\", header => true, enforceSchema => \"order_id BIGINT, customer_email STRING, order_total DECIMAL(10,2)\", rescuedDataColumn => \"_rescued_data\""
+    ],
+    "explanation": "**`format => \"csv\", sep => \";\", header => true, schema => \"order_id BIGINT, customer_email STRING, order_total DECIMAL(10,2)\", rescuedDataColumn => \"_rescued_data\"`** ✅ · watch fake options `separator`/`headers`/`delimiter`/`enforceSchema`/`rescueColumn`.",
+    "note": ""
+  },
+  {
+    "id": "C2-Q1",
+    "section": "§4",
+    "question": "Using dashboard tasks in Lakeflow Jobs, what is required for the dashboard to function?",
+    "answer": "The dashboard must be published and connected to a SQL warehouse",
+    "wrong": [
+      "The dashboard must be embedded in a notebook task first",
+      "The dashboard must be exported as a PDF to cloud storage",
+      "The dashboard must be published and attached to an all-purpose cluster"
+    ],
+    "explanation": "**The dashboard must be published and connected to a SQL warehouse.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q2",
+    "section": "§1",
+    "question": "Which three components constitute unified data engineering in Lakeflow?",
+    "answer": "Connect, Spark Declarative Pipelines, and Jobs",
+    "wrong": [
+      "Connect, Delta Lake, and Unity Catalog",
+      "Pipelines, Git Folders, and Job Clusters",
+      "Auto Loader, Spark Declarative Pipelines, and Photon"
+    ],
+    "explanation": "**Connect, Spark Declarative Pipelines, and Jobs.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q3",
+    "section": "§1",
+    "question": "Serverless job must start fast and minimize execution time, can tolerate higher cost. Best action?",
+    "answer": "Enable Performance Optimized mode for the serverless job",
+    "wrong": [
+      "Enable Standard mode with Performance Optimized turned off",
+      "Switch the job to a classic job cluster to avoid serverless startup",
+      "Switch the job to a classic all-purpose cluster"
+    ],
+    "explanation": "**Enable Performance Optimized mode** for the serverless job.",
+    "note": ""
+  },
+  {
+    "id": "C2-Q4",
+    "section": "§4",
+    "question": "Main purpose of Lakeflow Jobs?",
+    "answer": "Orchestrating end-to-end data, analytics, and AI workflows",
+    "wrong": [
+      "Interactive data exploration and ad-hoc analysis in notebooks",
+      "Managing Unity Catalog permissions and data lineage",
+      "Storing and versioning machine learning models"
+    ],
+    "explanation": "**Orchestrating and automating end-to-end data, analytics, and AI workflows.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q5",
+    "section": "§4",
+    "question": "Branch on upstream success/fail and repeat a task via loops. Which capability?",
+    "answer": "Task orchestration logic with conditional and iterative tasks",
+    "wrong": [
+      "Delta Lake time travel and versioned table restores",
+      "Unity Catalog lineage tracking across upstream tasks",
+      "Cluster autoscaling policies combined with automatic task retries"
+    ],
+    "explanation": "**Task orchestration logic, including conditional and iterative tasks.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q6",
+    "section": "§4",
+    "question": "Minimum structure for a valid job?",
+    "answer": "A single task that defines the work to execute",
+    "wrong": [
+      "A notebook task plus a scheduled trigger",
+      "At least two tasks connected by a dependency edge",
+      "A job cluster and a cron schedule definition"
+    ],
+    "explanation": "**A single task** that defines the work to execute.",
+    "note": ""
+  },
+  {
+    "id": "C2-Q7",
+    "section": "§4",
+    "question": "Required before using a SQL query file in a task?",
+    "answer": "The query file must be saved in the workspace",
+    "wrong": [
+      "The query file must be attached to a running cluster",
+      "The query file must be converted to a notebook",
+      "The query file must be exported to cloud storage"
+    ],
+    "explanation": "**The query file must be saved in the workspace.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q8",
+    "section": "§4",
+    "question": "Parameter setting for looping/conditional execution of a specific unit of work?",
+    "answer": "Task Parameters",
+    "wrong": [
+      "Table Parameters",
+      "Cluster Parameters",
+      "Job Parameters"
+    ],
+    "explanation": "**Task Parameters.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q9",
+    "section": "§4",
+    "question": "Repair run of a failed task auto-selects which other tasks?",
+    "answer": "The failed task and all its dependent downstream tasks",
+    "wrong": [
+      "Every task in the job run, including tasks that already succeeded",
+      "The failed task and its immediate upstream task",
+      "Only the failed task, with no downstream tasks"
+    ],
+    "explanation": "**The failed task and all its dependent downstream tasks.** ⚠️ *Note: not \"only the failed task\" — downstream dependents are included.*",
+    "note": ""
+  },
+  {
+    "id": "C2-Q10",
+    "section": "§4",
+    "question": "Fundamental purpose of a For Each task?",
+    "answer": "Running the same nested task once per item in an input array",
+    "wrong": [
+      "Retrying a failed nested task up to a configured number of times",
+      "Branching to a nested task based on a boolean condition",
+      "Running different nested tasks sequentially in a fixed order"
+    ],
+    "explanation": "**Executing the same nested task multiple times, once per item in an input array.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q11",
+    "section": "§1",
+    "question": "Major drawback of job clusters vs serverless?",
+    "answer": "Start-up time, subject to cloud provider start-up latency",
+    "wrong": [
+      "Limited library support compared with serverless compute",
+      "No Unity Catalog support for job cluster workloads",
+      "Higher cost per DBU than any other compute type"
+    ],
+    "explanation": "**Start-up time** (subject to cloud provider start-up latency).",
+    "note": ""
+  },
+  {
+    "id": "C2-Q12",
+    "section": "§4",
+    "question": "How do Jobs and Tasks relate?",
+    "answer": "A task is one unit of work; a job orchestrates one or more tasks",
+    "wrong": [
+      "Jobs and tasks are the same object under two different names",
+      "A job is one unit of work; a task orchestrates one or more jobs",
+      "A task schedules jobs; a job can only run notebook workloads"
+    ],
+    "explanation": "**A task = an individual unit of work; a job orchestrates/manages execution of one or more tasks.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q13",
+    "section": "§4",
+    "question": "File Arrival Triggers are ideal for which ingestion pattern?",
+    "answer": "Unpredictable or irregular data ingestion",
+    "wrong": [
+      "Predictable, fixed-schedule recurring ingestion",
+      "One-time historical backfills run on demand",
+      "Always-on streaming ingestion with built-in retry"
+    ],
+    "explanation": "**Unpredictable or irregular data ingestion.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q14",
+    "section": "§4",
+    "question": "Fan-out pattern: how do downstream tasks execute relative to the source?",
+    "answer": "In parallel, each depending on the same upstream task",
+    "wrong": [
+      "Only if the source task fails, as a fallback path",
+      "Sequentially, one after another in a fixed chain",
+      "In parallel, each starting before the source completes"
+    ],
+    "explanation": "**They run in parallel after the source completes, each depending on the same upstream task.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q15",
+    "section": "§1",
+    "question": "Scheduled job, no always-on cluster, auto-shutdown after completion. Best compute?",
+    "answer": "Job clusters",
+    "wrong": [
+      "SQL warehouses",
+      "All-purpose clusters",
+      "Instance pools"
+    ],
+    "explanation": "**Job Clusters.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q16",
+    "section": "§4",
+    "question": "Publish task should run only if BOTH parallel validation tasks succeed. Configure as?",
+    "answer": "Run if all dependencies succeed",
+    "wrong": [
+      "Run if all dependencies are done",
+      "Run if none of the dependencies failed",
+      "Run if at least one dependency succeeds"
+    ],
+    "explanation": "**Run if all dependencies succeed.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q17",
+    "section": "§4",
+    "question": "How does the dynamic nature of the If/Else task help pipelines?",
+    "answer": "It makes the workflow adapt to actual results at runtime",
+    "wrong": [
+      "It guarantees that all downstream tasks run in parallel",
+      "It removes the need to define any task dependencies",
+      "It retries failed upstream tasks automatically"
+    ],
+    "explanation": "**Makes the workflow adaptable and responsive to actual results.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q18",
+    "section": "§4",
+    "question": "A parameter (e.g. input_path) should apply to all tasks unless overridden. Where is it set?",
+    "answer": "In the job-level \"Job parameters\" section",
+    "wrong": [
+      "In each task's own \"Parameters\" section",
+      "In the job cluster's Spark configuration",
+      "In a notebook widget's default value"
+    ],
+    "explanation": "**In the job-level \"Job parameters\" section.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q19",
+    "section": "§4",
+    "question": "What is unique to the Continuous Trigger vs Scheduled?",
+    "answer": "Built-in retry management",
+    "wrong": [
+      "File-based arrival detection",
+      "Cron-based timing expressions",
+      "Manual start from the UI only"
+    ],
+    "explanation": "**Built-in retry management.**",
+    "note": ""
+  },
+  {
+    "id": "C2-Q20",
+    "section": "§6",
+    "question": "Notifications in Lakeflow Jobs can trigger in which scenarios?",
+    "answer": "When the task begins, completes, or fails",
+    "wrong": [
+      "Only when the job fails after all retries",
+      "Only when the job is started by a trigger",
+      "Only when the job is created or deleted"
+    ],
+    "explanation": "**When the task begins, completes, or fails.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q1",
+    "section": "§3",
+    "question": "When a streaming table processes new data from its source, how is it written to the target?",
+    "answer": "New records are appended incrementally to the table",
+    "wrong": [
+      "All records in the target are overwritten on each run",
+      "The table is dropped and recreated from source each run",
+      "Records are merged into the target using a primary key"
+    ],
+    "explanation": "**New records are appended incrementally to the streaming table.** (Not overwrite, not MERGE.)",
+    "note": ""
+  },
+  {
+    "id": "C3-Q2",
+    "section": "§3",
+    "question": "Migrating full-reprocess batch ETL to SDP with Bronze > Silver > Gold. Best redesign?",
+    "answer": "Bronze streaming table, Silver cleansing tables, Gold materialized views; SDP manages dependencies",
+    "wrong": [
+      "Keep the full-reprocess notebook unchanged and trigger it more often from a scheduled job",
+      "Bronze materialized views, Silver streaming tables, Gold notebooks; a job manages dependencies",
+      "All three layers as plain views, recomputed by a scheduled job that manages the dependencies"
+    ],
+    "explanation": "**Bronze streaming table for raw ingestion, Silver tables for cleansing/enrichment, Gold materialized views for aggregations — the pipeline manages dependencies and incremental updates.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q3",
+    "section": "§1",
+    "question": "Which feature improves reliability and reduces maintenance in SDP?",
+    "answer": "Automated Scaling and Recovery",
+    "wrong": [
+      "Manual cluster tuning and restarts",
+      "Hive Metastore table integration",
+      "Photon-only query execution"
+    ],
+    "explanation": "**Automated Scaling and Recovery.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q4",
+    "section": "§3",
+    "question": "Primary purpose of adding an expectation to an ST or MV?",
+    "answer": "Validate each record against a quality rule and optionally drop or flag invalid rows",
+    "wrong": [
+      "Create a backup copy of every invalid record in a separate table",
+      "Encrypt each record according to a security rule before it is written",
+      "Convert the dataset to a different file format before writing it to the target"
+    ],
+    "explanation": "**Apply a data quality constraint that validates each record as it flows through, and optionally drop or flag invalid records.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q5",
+    "section": "§3",
+    "question": "Enrich streaming orders_stream with static customers_dim. Best approach?",
+    "answer": "Join the streaming table to the static table in a declarative transformation",
+    "wrong": [
+      "Convert customers_dim into a streaming source and use a stream-stream join",
+      "Run a separate nightly batch job that exports customers_dim to files for ingestion",
+      "Use a Python UDF that looks up each customer from an external REST API"
+    ],
+    "explanation": "**Join the streaming table with the static table in a declarative transformation and let the pipeline manage incremental updates.** (Stream-snapshot join — don't convert the dim to a stream.)",
+    "note": ""
+  },
+  {
+    "id": "C3-Q6",
+    "section": "§3",
+    "question": "What does AUTO CDC INTO accomplish?",
+    "answer": "Incrementally applies inserts, updates, and deletes from a source to a target",
+    "wrong": [
+      "Compacts the small files in Delta tables into larger files on each pipeline run",
+      "Detects and deletes duplicate rows in the target table automatically on each run",
+      "Converts streaming tables into materialized views so they can be fully refreshed"
+    ],
+    "explanation": "**Simplifies CDC by incrementally applying inserts, updates, and deletes to a target table.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q7",
+    "section": "§2",
+    "question": "What lets SDP process only new data in later runs?",
+    "answer": "Auto Loader combined with checkpoints to track ingestion progress",
+    "wrong": [
+      "Manual file listing compared against a list of processed files",
+      "Delta Sharing combined with table versions to track new data",
+      "Cluster pools combined with cached data to skip already-processed files"
+    ],
+    "explanation": "**Auto Loader combined with checkpoints to track ingestion progress.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q8",
+    "section": "§3",
+    "question": "Primary role of a materialized view?",
+    "answer": "Producing aggregated or derived results from upstream tables",
+    "wrong": [
+      "Capturing every upstream row change as an append-only event",
+      "Storing raw files exactly as received from the source system",
+      "Appending only new rows from a streaming source on each run"
+    ],
+    "explanation": "**Producing aggregated or derived results from upstream tables.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q9",
+    "section": "§2",
+    "question": "Correct SQL for a streaming table over JSON files in /Volumes/logs/events?",
+    "answer": "CREATE OR REFRESH STREAMING TABLE events_bronze AS SELECT * FROM STREAM read_files('/Volumes/logs/events', format => 'json');",
+    "wrong": [
+      "CREATE OR REFRESH STREAMING TABLE events_bronze SCHEDULE EVERY 1 HOUR AS SELECT * FROM read_files('/Volumes/logs/events', format => 'json');",
+      "CREATE OR REFRESH TABLE events_bronze AS SELECT * FROM STREAM read_files('/Volumes/logs/events', format => 'json');",
+      "CREATE OR REFRESH STREAMING TABLE events_bronze AS SELECT * FROM read_files('/Volumes/logs/events', format => 'json');"
+    ],
+    "explanation": "```sql\nCREATE OR REFRESH STREAMING TABLE events_bronze\nAS SELECT * FROM STREAM read_files('/Volumes/logs/events', format => 'json');\n```\n⚠️ Distractors: missing `STREAM` before `read_files`, `CREATE OR REFRESH TABLE` (no `STREAMING`), or a `SCHEDULE` clause.",
+    "note": ""
+  },
+  {
+    "id": "C3-Q10",
+    "section": "§3",
+    "question": "Bronze ST → Silver ST → MV; new files arrive and the pipeline runs. What happens?",
+    "answer": "Only new files are ingested; STs append new rows; the MV refreshes incrementally if possible",
+    "wrong": [
+      "The pipeline fails until a full refresh is run to reprocess all of the files",
+      "Only the Bronze ST updates; the Silver ST and the MV stay stale until a full refresh",
+      "All files are reprocessed and every table and the MV are fully rebuilt from scratch"
+    ],
+    "explanation": "**Only new files ingested, downstream STs updated incrementally, and the MV incrementally updated when possible.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q11",
+    "section": "§6",
+    "question": "Purpose of the event log?",
+    "answer": "Records run progress, row counts, and expectation results for each pipeline update",
+    "wrong": [
+      "Stores the raw data ingested into each pipeline table for later replay",
+      "Encrypts pipeline output tables and records which keys were used for each update",
+      "Schedules pipeline runs and records the next trigger time for each update"
+    ],
+    "explanation": "**Tracks pipeline runs: start/end time, records processed, and errors or warnings from expectations or transformations.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q12",
+    "section": "§1",
+    "question": "Recommended compute for cost-effective, scalable SDP processing?",
+    "answer": "Serverless compute",
+    "wrong": [
+      "Classic all-purpose compute",
+      "Spot-instance-only clusters",
+      "A single-node cluster"
+    ],
+    "explanation": "**Serverless compute.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q13",
+    "section": "§2",
+    "question": "Daily incremental batch pipeline must become near real time without rewriting transformations. Change?",
+    "answer": "Switch the pipeline mode from triggered to continuous",
+    "wrong": [
+      "Increase the schedule frequency to run every minute",
+      "Rewrite the transformations as a Structured Streaming notebook",
+      "Convert all streaming tables and MVs to views"
+    ],
+    "explanation": "**Switch the pipeline trigger from scheduled to continuous execution.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q14",
+    "section": "§3",
+    "question": "Primary difference between a streaming table and a materialized view?",
+    "answer": "STs incrementally ingest new source data; MVs keep a query's results up to date",
+    "wrong": [
+      "STs store the results of a query over upstream tables; MVs only ingest new files",
+      "They are identical; the only difference is the name used in the CREATE statement",
+      "STs run only on classic compute, while MVs run only on serverless compute"
+    ],
+    "explanation": "**STs ingest and incrementally process incoming data from a source; MVs incrementally maintain the results of a query over upstream tables when possible.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q15",
+    "section": "§3",
+    "question": "Delete checkpoints, clear STs, reprocess all source data, rebuild everything. Action?",
+    "answer": "Run the pipeline with a full table refresh",
+    "wrong": [
+      "Switch the pipeline to continuous mode",
+      "Run a triggered update without any changes",
+      "Delete the tables and recreate the pipeline"
+    ],
+    "explanation": "**Run the pipeline with a full table refresh.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q16",
+    "section": "§1",
+    "question": "What cost issue of batch notebook ETL motivates moving to SDP?",
+    "answer": "Notebooks often reprocess all data every run; SDP processes only new data",
+    "wrong": [
+      "Notebook ETL runs cannot be scheduled, so clusters are left running all day",
+      "Notebook ETL cannot write to Delta tables, so data is copied twice",
+      "Notebook ETL always requires GPU clusters, which cost more than CPU"
+    ],
+    "explanation": "**Batch notebook ETL often fully reprocesses data each run (higher compute cost); SDP handles incremental processing automatically.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q17",
+    "section": "off",
+    "question": "Reference pipeline config parameter input_path in SQL?",
+    "answer": "FROM STREAM read_files('${input_path}', format => 'json');",
+    "wrong": [
+      "FROM STREAM read_files(input_path, format => 'json');",
+      "FROM STREAM read_files('$$input_path$$', format => 'json');",
+      "FROM STREAM read_files('{input_path}', format => 'json');"
+    ],
+    "explanation": "```sql\nFROM STREAM read_files('${input_path}', format => 'json');\n```\n⚠️ Not `$$input_path$$`, `{input_path}`, or a bare `input_path`.",
+    "note": ""
+  },
+  {
+    "id": "C3-Q18",
+    "section": "§2",
+    "question": "Second run after landing new data: how many rows are processed?",
+    "answer": "Only the new rows added since the last run",
+    "wrong": [
+      "All rows currently in the Bronze table",
+      "All rows in the source folder, old and new",
+      "Only rows that failed on the previous run"
+    ],
+    "explanation": "**Only the new rows added since the last run.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q19",
+    "section": "§1",
+    "question": "Core purpose of Lakeflow SDP?",
+    "answer": "A declarative framework for batch or streaming pipelines in SQL or Python",
+    "wrong": [
+      "A SQL-only BI layer for building dashboards on top of Delta tables",
+      "A cluster policy engine that controls which compute configurations users can create",
+      "A tool for managing Git repos and promoting code between workspaces"
+    ],
+    "explanation": "**A declarative framework to define incremental batch or streaming pipelines in SQL or Python, handling orchestration, incremental processing, and failure recovery automatically.**",
+    "note": ""
+  },
+  {
+    "id": "C3-Q20",
+    "section": "§3",
+    "question": "Gold aggregate of orders_silver, stored, incrementally updated, engine-managed refresh. Which SQL?",
+    "answer": "CREATE OR REFRESH MATERIALIZED VIEW customer_order_summary AS SELECT customer_id, COUNT(order_id) AS order_count FROM orders_silver GROUP BY customer_id;",
+    "wrong": [
+      "CREATE VIEW customer_order_summary AS SELECT customer_id, COUNT(order_id) AS order_count FROM orders_silver GROUP BY customer_id;",
+      "INSERT INTO customer_order_summary SELECT customer_id, COUNT(order_id) AS order_count FROM orders_silver GROUP BY customer_id;",
+      "CREATE OR REFRESH STREAMING TABLE customer_order_summary AS SELECT customer_id, COUNT(order_id) AS order_count FROM STREAM orders_silver GROUP BY customer_id;"
+    ],
+    "explanation": "```sql\nCREATE OR REFRESH MATERIALIZED VIEW customer_order_summary AS\nSELECT customer_id, COUNT(order_id) AS order_count\nFROM orders_silver\nGROUP BY customer_id;\n```\n⚠️ Not `CREATE VIEW` (stores nothing), not `INSERT INTO` (no engine-managed refresh), not `CREATE STREAMING TABLE` (STs append new rows; aggregates whose values change belong in an MV).",
+    "note": ""
+  },
+  {
+    "id": "C4-Q1",
+    "section": "off",
+    "question": "A unit test using assertDataFrameEqual runs with an intentionally wrong expected value. What happens?",
+    "answer": "It raises an error showing which values differ",
+    "wrong": [
+      "It returns False and prints no message at all",
+      "It passes because the difference is within tolerance",
+      "It logs a warning and lets the test run continue"
+    ],
+    "explanation": "**It raises an error showing exactly which values differ between the actual and expected DataFrames.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q2",
+    "section": "§3",
+    "question": "Key drawback of Jobs + notebook tasks for integration testing vs SDP expectations?",
+    "answer": "More code for setup, parameter passing, and orchestration",
+    "wrong": [
+      "Unity Catalog must be disabled for the test job to run",
+      "Notebook tasks cannot check row counts in output tables",
+      "Notebook test tasks can never run on serverless job compute"
+    ],
+    "explanation": "**Job-based tests need extra code for setup, dynamic parameter passing, and orchestration → more complexity.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q3",
+    "section": "off",
+    "question": "Main reason to break a PySpark ETL pipeline into smaller reusable functions?",
+    "answer": "Each piece is easier to test, debug, and maintain",
+    "wrong": [
+      "It reduces the number of Spark jobs the pipeline launches",
+      "It lets the pipeline run on a smaller, cheaper cluster",
+      "It makes Spark cache every intermediate DataFrame"
+    ],
+    "explanation": "**Each piece of logic is easier to test, debug, and maintain independently.** (Not caching, not fewer Spark jobs.)",
+    "note": ""
+  },
+  {
+    "id": "C4-Q4",
+    "section": "off",
+    "question": "Unit test vs integration test in a data pipeline?",
+    "answer": "Unit: one function in isolation. Integration: components working together",
+    "wrong": [
+      "Unit: the full pipeline end to end. Integration: one function on its own",
+      "Unit: runs in production only. Integration: runs in dev only",
+      "Unit: real production data. Integration: synthetic data typed by hand"
+    ],
+    "explanation": "**Unit = individual functions in isolation with synthetic data. Integration = pipeline components working together in a realistic environment.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q5",
+    "section": "§3",
+    "question": "What are expectations used for in an SDP pipeline?",
+    "answer": "Enforce data quality rules on pipeline tables",
+    "wrong": [
+      "Encrypt sensitive columns as data moves between tables",
+      "Schedule pipeline updates to run at fixed intervals",
+      "Speed up joins by building indexes on pipeline tables"
+    ],
+    "explanation": "**Enforce data quality rules on pipeline tables; results are captured in the pipeline event log.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q6",
+    "section": "off",
+    "question": "What would integration testing catch that unit testing would NOT?",
+    "answer": "A join that silently drops rows between bronze and silver",
+    "wrong": [
+      "A helper function that returns the wrong data type for a column",
+      "A wrong column mapping inside a single helper function",
+      "A wrong string case produced by one transformation"
+    ],
+    "explanation": "**A join condition that silently drops rows between bronze and silver.** The other options (wrong mapping, wrong case, wrong type) are single-function bugs → unit tests catch them.",
+    "note": ""
+  },
+  {
+    "id": "C4-Q7",
+    "section": "off",
+    "question": "Why put the gold SQL aggregation in a dedicated function?",
+    "answer": "Catalog, schema, and table can be passed in per environment",
+    "wrong": [
+      "It lets Spark skip the Catalyst optimizer for the aggregation query",
+      "It hides the aggregation SQL from code reviewers in PRs",
+      "It forces the aggregation to run on a single driver node"
+    ],
+    "explanation": "**It can take catalog, schema, and table name as parameters → the same aggregation is reusable across dev, stage, and prod.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q8",
+    "section": "§5",
+    "question": "Same logic in dev/stage/prod, each with its own raw path and catalog. Best design?",
+    "answer": "Inject environment config (target, raw path) at deploy time; same logic",
+    "wrong": [
+      "Hard-code paths and catalogs, then edit them manually at each release",
+      "Use different transformation logic per environment over one shared table",
+      "Copy the pipeline into three codebases and edit each copy separately"
+    ],
+    "explanation": "**Parameterize the pipeline with configuration variables (target environment, raw data path) injected at deployment time; keep the transformation logic identical.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q9",
+    "section": "§3",
+    "question": "Validate bronze/silver/gold quality rules on every run, with minimal extra setup code. Best approach?",
+    "answer": "Define expectations inside the declarative pipeline itself",
+    "wrong": [
+      "Write a validation notebook per layer and run it as Job tasks",
+      "Run manual SQL checks on each table after every pipeline run",
+      "Compare the row counts of each layer in a shared spreadsheet"
+    ],
+    "explanation": "**Define expectations inside the declarative pipeline** — evaluated inline as each table is built and visible in the pipeline UI.",
+    "note": ""
+  },
+  {
+    "id": "C4-Q10",
+    "section": "off",
+    "question": "Why is a function returning a PySpark Column preferred over one returning a DataFrame for mappings?",
+    "answer": "They are composable and lazy, so they fit inside withColumn or select",
+    "wrong": [
+      "They handle null values automatically, so no extra null checks are needed",
+      "They are evaluated eagerly, so errors surface as soon as defined",
+      "They always run faster than the equivalent DataFrame operations"
+    ],
+    "explanation": "**Column expressions are composable and lazily evaluated → reusable inside `withColumn` or `select`.** ⚠️ Distractors: they are *not* eager and do *not* handle nulls automatically.",
+    "note": ""
+  },
+  {
+    "id": "C4-Q11",
+    "section": "§5",
+    "question": "Main benefit of a target config variable set to 'development' / 'stage' / 'production'?",
+    "answer": "The same code deploys everywhere by changing only config values",
+    "wrong": [
+      "It disables expectations automatically when the target is production",
+      "It encrypts each environment's data with a separate key",
+      "It automatically scales the cluster size to match the environment"
+    ],
+    "explanation": "**The same pipeline code deploys to every environment by changing only configuration values.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q12",
+    "section": "off",
+    "question": "Role of the src/ folder in a Databricks DevOps project?",
+    "answer": "Production code and helpers deployed and tested in every environment",
+    "wrong": [
+      "Unit-test fixtures and temporary scratch notebooks for developers",
+      "Cluster configuration files and secrets for each environment",
+      "Raw data landing files that the bronze layer ingests each day"
+    ],
+    "explanation": "**Production source code and helper functions that are deployed and tested across environments.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q13",
+    "section": "off",
+    "question": "Best first step before writing unit tests for one large ETL notebook?",
+    "answer": "Refactor the logic into small functions in a separate Python module",
+    "wrong": [
+      "Add more comments to the notebook and give it a clearer, longer name",
+      "Convert the notebook into a dashboard that shows each step",
+      "Run the notebook on a bigger cluster to see where it fails"
+    ],
+    "explanation": "**Refactor the transformation logic into small reusable functions in a separate Python module, imported by both the pipeline and the tests.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q14",
+    "section": "off",
+    "question": "Fast, deterministic unit test, no cloud storage or Delta table. Approach?",
+    "answer": "Build small input/expected DataFrames in memory; use assertDataFrameEqual",
+    "wrong": [
+      "Read a sample Delta table from the dev catalog and compare it with the prod one",
+      "Run the full pipeline in dev and diff the output tables by hand",
+      "Replace the Spark session with a mock class that returns fixed rows"
+    ],
+    "explanation": "**A small in-memory DataFrame via `spark.createDataFrame()` + a static expected DataFrame, compared with `assertDataFrameEqual`.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q15",
+    "section": "off",
+    "question": "Why prefix unit test functions with test_ in pytest?",
+    "answer": "pytest discovers and collects tests by that naming convention",
+    "wrong": [
+      "The prefix tells pytest which timeout value to apply to each test",
+      "The prefix makes the tests run only on a Spark cluster",
+      "pytest needs the prefix to compile the Python test files"
+    ],
+    "explanation": "**pytest uses the naming convention to discover and collect tests automatically, without explicit registration.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q16",
+    "section": "§5",
+    "question": "Advantage of creating a workflow with the SDK or DABs vs the UI?",
+    "answer": "Code can be versioned, parameterized, and deployed by CI/CD",
+    "wrong": [
+      "Jobs defined in code run faster on the cluster than UI jobs",
+      "Jobs defined in code avoid the need for Git entirely",
+      "Jobs defined in code remove the need for Unity Catalog"
+    ],
+    "explanation": "**The code can be version-controlled, parameterized, and run by CI/CD to recreate identical jobs across environments.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q17",
+    "section": "§5",
+    "question": "What is a GitHub PAT used for with Databricks Git folders?",
+    "answer": "Authenticates Databricks to run Git operations on GitHub for you",
+    "wrong": [
+      "Grants the user cluster admin rights in the Databricks workspace",
+      "Lets users sign in to the Databricks workspace through SSO",
+      "Encrypts the notebooks and files stored inside the Git folder"
+    ],
+    "explanation": "**Authenticates Databricks to perform Git operations (clone, push, pull) on GitHub on your behalf.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q18",
+    "section": "§5",
+    "question": "Job changes must be reviewed in PRs and deployed identically to dev/stage/prod. Best option?",
+    "answer": "Define the job as code with an asset bundle or the Databricks SDK",
+    "wrong": [
+      "Clone the job manually in each workspace after it is approved",
+      "Edit the job in the UI and attach screenshots to the PR",
+      "Export the job JSON by hand after each change to each workspace"
+    ],
+    "explanation": "**Define the job as code (asset bundle or Databricks SDK)** → version-controlled, consistent deployment.",
+    "note": ""
+  },
+  {
+    "id": "C4-Q19",
+    "section": "off",
+    "question": "Why use a small synthetic DataFrame instead of reading a real Delta table in a unit test?",
+    "answer": "It removes external dependencies, so it's fast and runs anywhere",
+    "wrong": [
+      "It makes the test slower but more accurate than real data",
+      "It tests the function against realistic production-sized data volumes",
+      "It lets the test run without needing a SparkSession at all"
+    ],
+    "explanation": "**It isolates the test from external dependencies → faster and environment-independent.**",
+    "note": ""
+  },
+  {
+    "id": "C4-Q20",
+    "section": "off",
+    "question": "Direct team benefit of modular code?",
+    "answer": "People can work on separate modules without conflicting changes",
+    "wrong": [
+      "It removes the need to write any unit tests for the shared code",
+      "It makes Spark execute every transformation faster",
+      "It lowers cluster cost because less code is shipped"
+    ],
+    "explanation": "**Team members can work on separate modules without causing conflicts in shared code.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q1",
+    "section": "off",
+    "question": "In the Snowflake catalog integration, what does ACCESS_DELEGATION_MODE = VENDED_CREDENTIALS do?",
+    "answer": "UC issues short-lived, scoped storage credentials to Snowflake",
+    "wrong": [
+      "Snowflake gets a permanent storage key for the UC bucket",
+      "Snowflake caches a local copy of the UC data on each read",
+      "Snowflake writes to UC tables without needing any privileges"
+    ],
+    "explanation": "**Lets Unity Catalog issue short-lived, scoped credentials to Snowflake for accessing the data.** Not permanent access, not caching.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q2",
+    "section": "off",
+    "question": "Key structural difference between a Delta table and an Iceberg table?",
+    "answer": "Delta: JSON transaction log; Iceberg: manifest lists and files",
+    "wrong": [
+      "Delta stores data as ORC files; Iceberg stores it as Parquet",
+      "Delta: Avro manifest files; Iceberg: a JSON transaction log",
+      "Only Iceberg supports time travel; Delta keeps no history"
+    ],
+    "explanation": "**Delta uses a JSON transaction log (`_delta_log`); Iceberg uses layered metadata with manifest lists and manifest files.** Distractors: both use Parquet; both support time travel; Delta doesn't need a Hive Metastore.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q3",
+    "section": "§1",
+    "question": "Primary advantage of UC as the central governance layer in a multi-engine architecture?",
+    "answer": "One point of access control, auditing, and metadata for all engines",
+    "wrong": [
+      "It removes the need for engines to authenticate to storage",
+      "It converts every table into one common file format for all engines",
+      "It replicates each table into every engine that reads it"
+    ],
+    "explanation": "**A single point of access control, auditing, and metadata management across all engines and formats.** UC doesn't convert formats, replicate data, or drop authentication.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q4",
+    "section": "off",
+    "question": "After creating the service credential for the Glue access role, which returned value is used next?",
+    "answer": "An EXTERNAL_ID, added to the IAM role trust policy",
+    "wrong": [
+      "A STORAGE_KEY, added to the S3 bucket policy",
+      "A SESSION_TOKEN, used to refresh the vended credential",
+      "An ACCOUNT_ID, used to replace the IAM role"
+    ],
+    "explanation": "**An `EXTERNAL_ID`, used to update the IAM role trust policy.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q5",
+    "section": "off",
+    "question": "What is a foreign catalog?",
+    "answer": "A mirror of an external catalog (e.g. Glue) queried as native UC objects",
+    "wrong": [
+      "A read-only copy of another UC metastore, synced on a schedule",
+      "A catalog replicated across cloud regions for disaster recovery",
+      "A catalog that can hold only external tables at custom paths"
+    ],
+    "explanation": "**A logical representation of an external catalog (e.g. AWS Glue) that UC can query as if its contents were native UC objects.** Not a cross-region catalog, not a read-only mirror of another UC metastore.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q6",
+    "section": "§7",
+    "question": "Fundamental difference between managed and external tables in UC?",
+    "answer": "Managed: Databricks controls metadata and data. External: metadata only",
+    "wrong": [
+      "Both: Databricks controls the metadata and the data files",
+      "Managed: you control the data files. External: Databricks controls both",
+      "Managed: stored as CSV files. External: stored as Delta files"
+    ],
+    "explanation": "**Managed: Databricks controls both metadata and data files. External: only the metadata.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q7",
+    "section": "off",
+    "question": "Role of UC when both Databricks and Snowflake access the same data?",
+    "answer": "Central governance, with format translation transparent to clients",
+    "wrong": [
+      "Runs nightly jobs that convert data between the two formats",
+      "Lets each engine manage its own separate permissions model",
+      "Replicates the data into both platforms to keep them in sync"
+    ],
+    "explanation": "**Centralized governance, with format translation handled transparently for external clients.** No nightly conversion, no replication.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q8",
+    "section": "§6",
+    "question": "Primary purpose of Liquid Clustering?",
+    "answer": "Group similar data so the engine can skip irrelevant files",
+    "wrong": [
+      "Compress data files so the table uses less storage",
+      "Encrypt sensitive columns at rest in the data files",
+      "Validate incoming schemas against the table at write"
+    ],
+    "explanation": "**Group similar data together so the engine can skip irrelevant files.** Not compression, not schema validation.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q9",
+    "section": "off",
+    "question": "Which CLI command registers the AWS IAM role for Glue metadata access with UC?",
+    "answer": "databricks credentials create-credential with purpose: SERVICE",
+    "wrong": [
+      "databricks catalogs create with connection_type: GLUE",
+      "databricks credentials create-credential with purpose: STORAGE",
+      "databricks secrets put-secret with scope: glue-iam-role"
+    ],
+    "explanation": "**`databricks credentials create-credential` with `purpose: SERVICE`.** `STORAGE` is for data in cloud storage, not Glue metadata.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q10",
+    "section": "off",
+    "question": "Which new Iceberg v3 capability is also available in Delta Lake?",
+    "answer": "Deletion vectors",
+    "wrong": [
+      "Manifest files",
+      "Schema evolution",
+      "Hidden partitioning"
+    ],
+    "explanation": "**Deletion vectors — row-level deletes without rewriting data files.** Manifest files are Iceberg since v1, schema evolution exists in both from the start, hidden partitioning is an older Iceberg-only feature.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q11",
+    "section": "§6",
+    "question": "Which SQL command shows the Liquid Clustering configuration and file layout of orders_delta_with_lc?",
+    "answer": "DESCRIBE DETAIL orders_delta_with_lc",
+    "wrong": [
+      "SHOW TBLPROPERTIES orders_delta_with_lc",
+      "DESCRIBE HISTORY orders_delta_with_lc",
+      "EXPLAIN SELECT * FROM orders_delta_with_lc"
+    ],
+    "explanation": "**`DESCRIBE DETAIL orders_delta_with_lc`.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q12",
+    "section": "off",
+    "question": "Correct statement about the Iceberg REST Catalog protocol?",
+    "answer": "An open HTTP API any Iceberg engine can use to discover and read tables",
+    "wrong": [
+      "A protocol that requires each engine to hold standing access to the bucket",
+      "A proprietary Databricks API that serves only Delta tables",
+      "A read-only protocol that supports queries but never writes"
+    ],
+    "explanation": "**An open standard that lets any Iceberg-compatible engine discover and read tables through a standardized HTTP API.** Not proprietary, not read-only, and the client doesn't need standing access to the bucket (credentials are vended).",
+    "note": ""
+  },
+  {
+    "id": "C5-Q13",
+    "section": "off",
+    "question": "How does Delta Sharing differ from credential vending?",
+    "answer": "Delta Sharing pre-signs file URLs; vending issues storage credentials",
+    "wrong": [
+      "Delta Sharing issues storage credentials; vending pre-signs file URLs",
+      "Delta Sharing is governed by UC; credential vending is not governed",
+      "Delta Sharing copies the data files; credential vending does not"
+    ],
+    "explanation": "**Delta Sharing pre-signs URLs to data files for recipients; credential vending issues storage credentials directly to the client.** Both are governed by UC; neither copies data.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q14",
+    "section": "off",
+    "question": "Which Glue API action is NOT in the DatabricksGlueAccessRole IAM policy?",
+    "answer": "glue:CreateTable",
+    "wrong": [
+      "glue:GetDatabase",
+      "glue:BatchGetPartition",
+      "glue:GetTables"
+    ],
+    "explanation": "**`glue:CreateTable`** — the role is read-only (`GetDatabase`, `GetTables`, `BatchGetPartition`, …).",
+    "note": ""
+  },
+  {
+    "id": "C5-Q15",
+    "section": "off",
+    "question": "Key benefit of UniForm in multi-engine architectures?",
+    "answer": "Iceberg clients read Delta tables with no data copy or conversion",
+    "wrong": [
+      "It physically rewrites the Delta tables as Iceberg data files too",
+      "It lets Iceberg clients write directly to Delta tables",
+      "It merges the Delta and Iceberg logs into a single log"
+    ],
+    "explanation": "**External Iceberg clients can read Delta tables without data duplication or conversion.** Only metadata is generated; there's no second copy and no merged log.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q16",
+    "section": "off",
+    "question": "TRUE statement about Liquid Clustering and UniForm (demo notebook)?",
+    "answer": "Clustering keeps speeding up queries for Delta and Iceberg readers",
+    "wrong": [
+      "UniForm must be enabled on the table before Liquid Clustering",
+      "They are mutually exclusive; a table can use only one of them",
+      "Liquid Clustering speeds up queries only for Delta readers"
+    ],
+    "explanation": "**Liquid Clustering keeps benefiting query performance whether the table is read by Delta or Iceberg clients.** They aren't mutually exclusive and neither requires the other first.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q17",
+    "section": "§7",
+    "question": "Recommended default table type for new workloads?",
+    "answer": "Managed tables",
+    "wrong": [
+      "Foreign tables",
+      "Temporary tables",
+      "External tables"
+    ],
+    "explanation": "**Managed tables — full governance and automatic performance optimizations.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q18",
+    "section": "§7",
+    "question": "External Spark on EMR must read and write a UC managed Iceberg table. Which privileges for the service principal?",
+    "answer": "EXTERNAL USE SCHEMA, USE CATALOG, USE SCHEMA, MODIFY",
+    "wrong": [
+      "EXTERNAL USE SCHEMA, USE CATALOG, USE SCHEMA, SELECT",
+      "ALL PRIVILEGES on the catalog for the service principal",
+      "SELECT, USE CATALOG, USE SCHEMA, CREATE TABLE"
+    ],
+    "explanation": "**`EXTERNAL USE SCHEMA`, `USE CATALOG`, `USE SCHEMA`, and `MODIFY`.** `SELECT` only can't write; `ALL PRIVILEGES` is too broad.",
+    "note": ""
+  },
+  {
+    "id": "C5-Q19",
+    "section": "§6",
+    "question": "What does Predictive Optimization do?",
+    "answer": "Tunes data layout automatically from query history and statistics",
+    "wrong": [
+      "Rotates the storage credentials of managed tables on a fixed schedule",
+      "Deletes tables that no queries have used for a set period",
+      "Runs OPTIMIZE on a manual schedule that you configure"
+    ],
+    "explanation": "**Uses AI-driven analysis of query history and statistics to automatically tune data layouts.**",
+    "note": ""
+  },
+  {
+    "id": "C5-Q20",
+    "section": "§7",
+    "question": "Purpose of a service principal in the Snowflake + UC integration?",
+    "answer": "A headless identity for tools and automated processes",
+    "wrong": [
+      "A named user account for BI users who query Snowflake",
+      "A cluster configuration that Snowflake uses to read data",
+      "A UC object that stores Snowflake login credentials"
+    ],
+    "explanation": "**A headless entity for tools and automated processes to connect to Databricks.** Not a named user account, not a UC object that stores Snowflake credentials, not a cluster.",
+    "note": ""
+  },
+  {
+    "id": "EX-Q1",
+    "section": "§6",
+    "question": "A batch job's duration doubled after a new source was onboarded. It does a wide groupBy aggregation on customer_id. In the Spark UI the longest stage has most tasks under 30 s but one over 10 min; Min/Median shuffle read ~400 MB, Max > 5 GB. AQE is already on with default settings, yet the skewed task persists. Which solution reduces the job runtime?",
+    "answer": "Add a salt key to the aggregation key so the skewed value is spread across multiple tasks",
+    "wrong": [
+      "Increase cluster size to add more executors so the slow task finishes faster",
+      "Rely on AQE skew-join handling to automatically split the oversized partition at runtime",
+      "Reduce spark.sql.shuffle.partitions to coalesce more work into fewer tasks"
+    ],
+    "explanation": "**Salt the aggregation key.** Max ≫ Median shuffle read = key skew (one hot customer_id). AQE skew handling only splits skewed **joins**, not groupBy aggregations. More executors leave the one giant task alone; fewer shuffle partitions make partitions bigger. Salting spreads the hot key across tasks, then a second aggregation combines the partial results.",
+    "note": "Exam guide updated 2026-08-06 (replaces the May 2026 version of this sample)."
+  },
+  {
+    "id": "EX-Q2",
+    "section": "§1",
+    "question": "Need rapid iteration, reliable rollbacks after bad ingests, audit trails for compliance, single source of truth for AI + BI. Strategy?",
+    "answer": "Delta Lake ACID + time travel, governed by Unity Catalog with lineage",
+    "wrong": [
+      "Raw files in DBFS, rebuilding tables whenever needed",
+      "Hive Metastore tables with scheduled full backups",
+      "Parquet files in cloud object storage with manual snapshots"
+    ],
+    "explanation": "**Answer: B** — **Delta Lake ACID + time travel, governed by Unity Catalog** for consistent access + lineage.",
+    "note": ""
+  },
+  {
+    "id": "EX-Q3",
+    "section": "§2",
+    "question": "Consuming Databricks audit logs from a customer-owned S3 bucket; delivery format / latency / overwrite behavior?",
+    "answer": "JSON; usually within 15 min; new deliveries can overwrite files",
+    "wrong": [
+      "CSV; within 24 hours; existing files are never overwritten",
+      "Parquet; near real time; deliveries are append-only, never overwrite",
+      "JSON; within 24 hours; existing files are never overwritten"
+    ],
+    "explanation": "**Answer: A** — Delivered as **JSON**, typically **< 15 min** after delivery begins, and **new deliveries can overwrite** existing files.",
+    "note": "Audit-log delivery is not named in any blueprint objective; kept §2 because the blueprint tags this sample §2."
+  },
+  {
+    "id": "EX-Q4",
+    "section": "§1",
+    "question": "Many business analysts run ad hoc SQL queries throughout the day on curated Delta tables. The team needs efficient query performance, fast startup, support for many simultaneous users, and cost control by avoiding unnecessary scaling to very large clusters. Which configuration meets these requirements?",
+    "answer": "A serverless SQL warehouse with autoscaling enabled",
+    "wrong": [
+      "A job cluster with autoscaling designed for scheduled ETL workflows",
+      "An all-purpose cluster configured with a fixed number of worker nodes",
+      "A single-node cluster configured for lightweight development tasks"
+    ],
+    "explanation": "**Serverless SQL warehouse with autoscaling**: built for many concurrent interactive SQL users, fast startup, scales only as demand requires. Job clusters are for scheduled ETL; fixed-size or single-node clusters can't balance concurrency against cost.",
+    "note": "Blueprint tags this sample §1 compute objective. Exam guide updated 2026-08-06 (replaces the May 2026 version of this sample)."
+  },
+  {
+    "id": "EX-Q5",
+    "section": "§5",
+    "question": "Modular way to deploy/version/orchestrate ETL enabling CI/CD + repeatability. Feature?",
+    "answer": "DABs defining resources + code, versioned in Git, deployed via CI/CD",
+    "wrong": [
+      "Git folders, with clusters and jobs updated by hand in each workspace",
+      "Notebooks exported by hand and imported into each environment",
+      "Jobs cloned per environment through the Databricks UI"
+    ],
+    "explanation": "**Answer: D** — Use **DABs (Asset/Automation Bundles)** to define resources + code, version in Git, promote across environments via automated CI/CD.",
+    "note": ""
+  },
+  {
+    "id": "EX-Q6",
+    "section": "§5",
+    "question": "A data engineer uses Declarative Automation Bundles to deploy a job that connects to an external database. The password must not be hardcoded in databricks.yml or the notebook. How should the bundle handle this secret during an automated deployment?",
+    "answer": "Define a variable in the variables block of databricks.yml and provide its value via an environment variable prefixed with BUNDLE_VAR_",
+    "wrong": [
+      "Store the password in a plain text file named passwords.txt in the bundle root and include it in the deployment",
+      "Use the Databricks bundle encrypt command to obfuscate the string before committing to Git",
+      "Use a standard Spark configuration spark.conf.set(\"db_pass\", \"...\") directly inside the notebook"
+    ],
+    "explanation": "**`variables` block + `BUNDLE_VAR_<name>` env var.** The CLI reads `BUNDLE_VAR_<variable_name>` from the environment (e.g. a CI secret) at deploy time, so the secret never sits in the YAML or the code. There is no `bundle encrypt` command.",
+    "note": "Exam guide updated 2026-08-06."
+  },
+  {
+    "id": "EX-Q7",
+    "section": "§7",
+    "question": "Only members of the 'finance_team' group may see the full value of the 'credit_card_number' column; all other users see a masked version. Which Unity Catalog feature and configuration implements this?",
+    "answer": "Apply a column masking function using the is_account_group_member('finance_team') logic",
+    "wrong": [
+      "Create a separate Delta table for each user group with redacted values",
+      "Enable AWS IAM roles on the specific column within the Delta table properties",
+      "Set a DENY permission on the specific column for all users except the finance team"
+    ],
+    "explanation": "**Column mask with `is_account_group_member('finance_team')`**: one table, the value is masked at query time based on the caller's group.",
+    "note": "Exam guide updated 2026-08-06."
+  },
+  {
+    "id": "EX-Q8",
+    "section": "§7",
+    "question": "A data engineer converts an external table to a managed table. Shortly after, the team finds an issue and needs to undo the conversion. Which action restores the table to its previous type in newer runtimes?",
+    "answer": "Run ALTER TABLE ... UNSET MANAGED to revert to external",
+    "wrong": [
+      "Drop the managed table and recreate it as external using the original LOCATION, since rollback is not supported",
+      "Run ALTER TABLE ... SET EXTERNAL to change the table type back without moving data",
+      "Restore the table from the Delta time travel history using RESTORE TABLE ... TO VERSION AS OF"
+    ],
+    "explanation": "**`ALTER TABLE ... UNSET MANAGED`** is the documented rollback, available within **14 days** of the conversion. It points the metadata back to the original external location; writes made after the conversion are kept. Databricks deletes the managed-location data 7 days after the rollback; streaming jobs must be restarted. `SET EXTERNAL` converts a foreign table, it doesn't undo `SET MANAGED`.",
+    "note": "Exam guide updated 2026-08-06."
+  },
+  {
+    "id": "EX-Q9",
+    "section": "§6",
+    "question": "A job task fails with status 'Timed Out' after running 45 minutes. It may need up to 60 minutes because of more data, and future runs must finish without being terminated. Which configuration should be modified?",
+    "answer": "The threshold for task run duration",
+    "wrong": [
+      "The dependency condition on the upstream task",
+      "The maximum concurrent runs setting on the job",
+      "The cluster auto-termination setting on the compute resource"
+    ],
+    "explanation": "**Task run-duration threshold (timeout).** 'Timed Out' = the run exceeded the task's configured timeout (45 min). Raise it above 60 min with headroom. Auto-termination only stops an idle cluster.",
+    "note": "Exam guide updated 2026-08-06."
+  },
+  {
+    "id": "EX-Q10",
+    "section": "§4",
+    "question": "A vendor uploads compressed JSON clickstream files to external cloud storage at unpredictable intervals. A Lakeflow Job runs a batch notebook that reads new files with Auto Loader and merges them into a Delta table. Each drop must be processed shortly after it lands, without operators watching storage, without compute cost during idle periods, and without runs that find no new data. Which trigger type?",
+    "answer": "File arrival trigger on the vendor's external storage location",
+    "wrong": [
+      "Scheduled trigger every 5 minutes to poll for new export files",
+      "Continuous trigger to keep the job always running",
+      "Manual trigger started by an operator whenever a vendor upload notification arrives"
+    ],
+    "explanation": "**File arrival trigger**: monitors the external location and starts a run only when new files appear. Scheduled polling launches empty runs; continuous keeps compute running; manual needs an operator.",
+    "note": "Exam guide updated 2026-08-06."
+  }
+]

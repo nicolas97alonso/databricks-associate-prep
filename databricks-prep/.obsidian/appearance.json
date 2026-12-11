@@ -1,0 +1,15 @@
+{
+  "cssTheme": "Minimal",
+  "showRibbon": false,
+  "showViewHeader": false,
+  "textFontFamily": "Inter",
+  "monospaceFontFamily": "JetBrainsMono Nerd Font Mono",
+  "interfaceFontFamily": "Inter",
+  "baseFontSize": 15,
+  "theme": "obsidian",
+  "accentColor": "#5cc2f5",
+  "translucency": false,
+  "enabledCssSnippets": [
+    "bold-contrast"
+  ]
+}

@@ -1,0 +1,2005 @@
+---
+tags: [databricks, mock-exam]
+---
+
+# Mock exam 04 — Ramesh practice exam 2
+
+55 questions · 90 minutes. Kept as published. Write your answers down, then check the key at the bottom.
+
+**1.**
+
+A data governance team manages a Unity Catalog schema named finance.reporting.
+
+New reporting tables are created in this schema every week.
+
+The team wants analysts to automatically receive query access to any new tables created in the schema, without manually granting SELECT on each table.
+
+Which approach best meets this requirement?
+
+- a) Grant SELECT on the finance.reporting schema to the analysts group.
+- b) Grant USE SCHEMA on the finance.reporting schema to the analysts group.
+- c) Create a user-defined function to automatically grant privileges whenever new tables are created.
+- d) Grant CREATE TABLE on the finance.reporting schema to the analysts group.
+
+**2.**
+
+A data engineering team wants to reduce operational overhead for interactive analytics workloads in Databricks.
+
+The team prefers a compute option that:
+
+- automatically manages infrastructure provisioning
+- scales resources based on workload demand
+- reduces manual compute management
+
+Which compute option best meets these requirements?
+
+- a) Serverless compute
+- b) Elastic Compute
+- c) All-purpose compute
+- d) Compute Pools
+
+**3.**
+
+A data engineering team manages a Unity Catalog table named sales.gold.orders.
+
+Users from different regional teams should only be able to view rows belonging to their assigned sales region when querying the table directly.
+
+For example:
+
+- UK users should only see UK orders
+- US users should only see US orders
+
+The engineering team wants this filtering logic to be enforced automatically whenever users query the table.
+
+Which Unity Catalog feature best meets this requirement?
+
+- a) Adaptive Query Execution
+- b) Dynamic views
+- c) Column masks
+- d) Row filters
+
+**4.**
+
+A data engineering team is troubleshooting a Spark workload that joins a very large transactions DataFrame with a relatively small lookup DataFrame containing product category mappings.
+
+The engineering team notices that Spark is performing shuffle-heavy joins instead of distributing the smaller lookup table as a whole across executors. They want Spark to automatically apply this optimization to slightly larger lookup tables than it currently does.
+
+Which Spark configuration should the team modify?
+
+- a) spark.sql.autoBroadcastJoinThreshold
+- b) spark.sql.shuffle.partitions
+- c) spark.executor.memory
+- d) spark.default.parallelism
+
+**5.**
+
+A data engineering team manages a large IoT analytics workload in Databricks.
+
+The workload experiences changing query patterns over time, and the engineering team finds that maintaining an effective partitioning strategy has become increasingly difficult.
+
+The engineering team wants a more flexible data layout approach that can adapt more efficiently to evolving query patterns without relying heavily on static partitioning strategies.
+
+Which Databricks feature best meets these requirements?
+
+- a) Adaptive Query Execution
+- b) Liquid Clustering
+- c) Broadcast joins
+- d) Predictive Optimization
+
+**6.**
+
+A data engineering team is building a Lakeflow Job to process regional sales data.
+
+The same notebook logic must execute separately for multiple regions:
+
+- UK
+- US
+- Germany
+- France
+- Japan
+
+The engineering team wants to:
+
+- reuse the same notebook task logic
+- avoid creating separate notebook tasks for each region
+- dynamically execute the workflow once per region
+
+Which approach best meets these requirements?
+
+- a) Configure a Run Job task for each region and pass the region value as a job parameter.
+- b) Create separate notebook tasks manually for each region inside the Lakeflow Job.
+- c) Configure a For each task to iterate through the list of regions and execute the notebook task dynamically with the region value.
+- d) Configure an If/else task to route execution based on the selected region.
+
+**7.**
+
+A data engineering team is building a reporting pipeline using Lakeflow Spark Declarative Pipelines.
+
+The team needs to maintain an aggregated dataset based on billions of records stored in a Delta table.
+
+Business users run the same dashboard queries throughout the day.
+
+The engineering team wants to:
+
+- reduce query execution times
+- avoid recalculating the aggregation every time users query the data
+- keep the results automatically refreshed as source data changes
+
+Which Lakeflow Spark Declarative Pipelines object best meets these requirements?
+
+- a) Materialized View
+- b) Temporary View
+- c) Standard View
+- d) Streaming Table
+
+**8.**
+
+A data engineering team has deployed a Lakeflow Spark Declarative Pipelines pipeline in continuous mode to process streaming IoT telemetry data.
+
+The pipeline is designed to process new events with low latency as soon as they arrive. During a prolonged period of inactivity, no new events are generated by the source system.
+
+Despite the lack of incoming data, the engineering team notices that compute costs continue to accumulate.
+
+What is the most likely explanation for this behavior?
+
+- a) Auto Loader maintains excessive metadata state in executor memory during inactivity
+- b) The pipeline repeatedly reloads historical files from cloud storage during idle periods
+- c) The pipeline is waiting for the next checkpoint commit before compute resources can shut down
+- d) Continuous pipeline mode keeps compute resources active even when no new data arrives
+
+**9.**
+
+A company currently uses a Hive metastore to manage tables across multiple Databricks workspaces. Different teams manage permissions independently, making it difficult to enforce consistent governance policies and track data lineage centrally.
+
+The company wants to:
+
+- centralize access control
+- simplify governance management across workspaces
+- improve visibility into data lineage and auditing
+
+Which solution best addresses these requirements?
+
+- a) Migrate to Unity Catalog
+- b) Use Delta Lake tables for all workloads
+- c) Enable Photon on existing compute resources
+- d) Use Delta Live Tables for all ingestion pipelines
+
+**10.**
+
+A company uses Auto Loader to continuously ingest files from cloud object storage into Bronze Delta tables.
+
+Over time, the source directory has grown to millions of files, and the engineering team notices increasing overhead when scanning cloud storage locations to detect newly arrived files.
+
+The team wants to:
+
+- reduce file discovery overhead
+- improve ingestion scalability
+- continue processing newly arriving files incrementally
+
+Which Auto Loader configuration is generally most appropriate?
+
+- a) Use file notification mode
+- b) Use directory listing mode
+- c) Use schema inference mode
+- d) Use checkpoint recovery mode
+
+**11.**
+
+A data engineering team is building a new analytics solution in Databricks.
+
+Several developers work collaboratively in notebooks and frequently run code interactively while developing and testing transformations.
+
+The development environment requires:
+
+- custom init scripts to run during compute startup
+- a proprietary third-party library to be installed on all nodes
+- consistent environment configuration before notebook execution begins
+
+Which compute option is most appropriate for this workload?
+
+- a) SQL Warehouse
+- b) Job Compute
+- c) All-purpose Compute
+- d) Serverless Compute
+
+**12.**
+
+A data engineering team manages several production Delta tables that are updated frequently by automated pipelines.
+
+The team needs the ability to:
+
+- recover from accidental updates or deletions
+- review earlier versions of tables
+- audit historical data changes
+
+Which Delta Lake capability best supports these requirements?
+
+- a) Delta Caching
+- b) VACUUM
+- c) Time Travel
+- d) Photon
+
+**13.**
+
+A data engineering team is ingesting JSON files from cloud object storage into a Bronze DataFrame using Spark. Each source file contains a single JSON document formatted across multiple lines rather than one JSON record per line.
+
+The team notices that the ingestion pipeline reads the files incorrectly when using the default JSON reader behavior.
+
+Which code snippet best supports ingesting these files correctly?
+
+- a)
+
+  ```python
+  df = (
+      spark.read
+          .format("json")
+          .option("inferSchema", "true")
+          .load("/Volumes/retail/landing/orders")
+  )
+  ```
+
+- b)
+
+  ```python
+  df = (
+      spark.read
+          .format("json")
+          .option("mergeSchema", "true")
+          .load("/Volumes/retail/landing/orders")
+  )
+  ```
+
+- c)
+
+  ```python
+  df = (
+      spark.read
+          .format("json")
+          .option("jsonDoc", "true")
+          .load("/Volumes/retail/landing/orders")
+  )
+  ```
+
+- d)
+
+  ```python
+  df = (
+      spark.read
+          .format("json")
+          .option("multiLine", "true")
+          .load("/Volumes/retail/landing/orders")
+  )
+  ```
+
+**14.**
+
+A data engineering team is building a batch ingestion pipeline that incrementally loads CSV files from cloud object storage into a Bronze Delta table.
+
+The team wants the ingestion process to:
+
+- load only newly arrived files
+- avoid reprocessing previously loaded files
+- use a SQL-based ingestion approach
+
+Which code snippet best meets these requirements?
+
+- a)
+
+  ```sql
+  CREATE OR REPLACE TABLE retail.bronze.orders AS
+  SELECT *
+  FROM csv.'/Volumes/retail/landing/orders'
+  ```
+
+- b)
+
+  ```sql
+  INSERT OVERWRITE retail.bronze.orders
+  SELECT *
+  FROM csv.'/Volumes/retail/landing/orders'
+  ```
+
+- c)
+
+  ```sql
+  MERGE INTO retail.bronze.orders t
+  USING csv.'/Volumes/retail/landing/orders' s
+  ON t.order_id = s.order_id
+  ```
+
+- d)
+
+  ```sql
+  COPY INTO retail.bronze.orders
+  FROM '/Volumes/retail/landing/orders'
+  FILEFORMAT = CSV
+  FORMAT_OPTIONS ('header' = 'true')
+  ```
+
+**15.**
+
+A data engineering team is designing workloads for different usage patterns in Databricks.
+
+The team has the following requirements:
+
+- engineers need shared notebook environments with development-specific libraries already installed
+- production ETL pipelines should run in isolated environments
+- lightweight experimentation workloads should minimize infrastructure cost
+
+Which combination of compute options best matches these requirements?
+
+- a) Job compute for engineers, all-purpose compute for ETL pipelines, SQL warehouses for lightweight experimentation
+- b) All-purpose compute for engineers, job compute for ETL pipelines, single-node compute for lightweight experimentation
+- c) Single-node compute for engineers, serverless compute for ETL pipelines, multi node all-purpose compute for lightweight experimentation
+- d) SQL warehouses for engineers, single-node compute for ETL pipelines, job compute for lightweight experimentation
+
+**16.**
+
+A data engineering team attempts to create the following Unity Catalog external table:
+
+```sql
+CREATE TABLE finance.gold.customers
+USING DELTA
+LOCATION 's3://company-curated/customers';
+```
+
+The command fails with a permissions-related error.
+
+The engineering team confirms that:
+
+- the users have USE CATALOG on the catalog
+- the users have USE SCHEMA on the schema
+- the target cloud storage path already exists
+
+Which privilege is most likely missing?
+
+- a) CREATE EXTERNAL TABLE
+- b) READ FILES
+- c) CREATE TABLE
+- d) READ VOLUME
+
+**17.**
+
+A data engineering team is creating a Silver customer table from a Bronze table named retail.bronze.customers.
+
+The Bronze table contains rows where customer_id is NULL.
+
+The team wants to remove these records before writing the cleaned data to retail.silver.customers.
+
+Which PySpark code snippet best meets these requirements?
+
+- a)
+
+  ```python
+  df = (
+      spark.read.table("retail.bronze.customers")
+      .filter(col("customer_id").isNull())
+  )
+
+  df.write.mode("overwrite").saveAsTable("retail.silver.customers")
+  ```
+
+- b)
+
+  ```python
+  df = spark.read.table("retail.bronze.customers")
+
+  df.write.mode("overwrite").saveAsTable("retail.silver.customers")
+  ```
+
+- c)
+
+  ```python
+  df = (
+      spark.read.table("retail.bronze.customers")
+      .drop("customer_id")
+  )
+
+  df.write.mode("overwrite").saveAsTable("retail.silver.customers")
+  ```
+
+- d)
+
+  ```python
+  df = (
+      spark.read.table("retail.bronze.customers")
+      .filter(col("customer_id").isNotNull())
+  )
+
+  df.write.mode("overwrite").saveAsTable("retail.silver.customers")
+  ```
+
+**18.**
+
+A healthcare organization stores patient records in a Unity Catalog table named healthcare.silver.patient_records.
+
+The table contains data for multiple hospitals in a column named hospital_id.
+
+The governance team wants to implement the following access policy:
+
+- users in the hospital_a_staff group should see only records where hospital_id = 'A'
+- users in the hospital_b_staff group should see only records where hospital_id = 'B'
+- users in the hospital_admins group should see all records
+
+Which SQL function best implements this row filter?
+
+- a)
+
+  ```sql
+  CREATE FUNCTION hospital_row_filter(hospital_id STRING)
+  RETURN CASE
+    WHEN current_user() = 'hospital_admins' THEN TRUE
+    WHEN current_user() = 'hospital_a_staff' THEN hospital_id = 'A'
+    WHEN current_user() = 'hospital_b_staff' THEN hospital_id = 'B'
+    ELSE FALSE
+  END;
+  ```
+
+- b)
+
+  ```sql
+  CREATE FUNCTION hospital_row_filter(hospital_id STRING)
+  RETURN CASE
+    WHEN current_user('hospital_admins') THEN hospital_id
+    WHEN current_user('hospital_a_staff') THEN 'A'
+    WHEN current_user('hospital_b_staff') THEN 'B'
+    ELSE FALSE
+  END;
+  ```
+
+- c)
+
+  ```sql
+  CREATE FUNCTION hospital_row_filter(hospital_id STRING)
+  RETURN CASE
+    WHEN is_account_group_member('hospital_admins') THEN TRUE
+    WHEN is_account_group_member('hospital_a_staff') THEN hospital_id = 'A'
+    WHEN is_account_group_member('hospital_b_staff') THEN hospital_id = 'B'
+    ELSE FALSE
+  END;
+  ```
+
+- d)
+
+  ```sql
+  CREATE FUNCTION hospital_row_filter(hospital_id STRING)
+  RETURN CASE
+    WHEN is_account_group_member('hospital_admins') THEN hospital_id
+    WHEN is_account_group_member('hospital_a_staff') THEN 'A'
+    WHEN is_account_group_member('hospital_b_staff') THEN 'B'
+    ELSE FALSE
+  END;
+  ```
+
+**19.**
+
+A retail company maintains a customer dimension table using Lakeflow Spark Declarative Pipelines.
+
+Customer records are periodically updated from a CDC source system. The analytics team only needs the latest version of each customer record and does not need to preserve historical changes.
+
+Which SQL definition best supports this requirement?
+
+- a)
+
+  ```sql
+  CREATE OR REFRESH STREAMING TABLE dim_customers AS
+  SELECT DISTINCT * FROM customers_bronze_cdc;
+  ```
+
+- b)
+
+  ```sql
+  CREATE OR REFRESH STREAMING TABLE dim_customers;
+
+  CREATE FLOW customer_flow AS
+  AUTO CDC INTO dim_customers
+  FROM stream(customers_bronze_cdc)
+  KEYS (customer_id)
+  SEQUENCE BY operation_timestamp
+  STORED AS SCD TYPE 1;
+  ```
+
+- c)
+
+  ```sql
+  CREATE OR REFRESH MATERIALIZED VIEW dim_customers AS
+  SELECT * FROM customers_bronze_cdc;
+  ```
+
+- d)
+
+  ```sql
+  CREATE OR REFRESH STREAMING TABLE dim_customers;
+
+  CREATE FLOW customer_flow AS
+  AUTO CDC INTO dim_customers
+  FROM stream(customers_bronze_cdc)
+  KEYS (customer_id)
+  SEQUENCE BY operation_timestamp
+  STORED AS SCD TYPE 2;
+  ```
+
+**20.**
+
+A data engineering team is building a Medallion architecture using Lakeflow Spark Declarative Pipelines.
+
+The engineering team wants:
+
+- Bronze datasets to continuously ingest newly arriving raw event data
+- Silver datasets to incrementally process and refine the incoming event stream
+- Gold datasets to provide precomputed aggregations for BI dashboards and reporting workloads
+
+Which architecture best matches these requirements?
+
+- a) Bronze: View; Silver: Materialized view; Gold: Streaming table
+- b) Bronze: Materialized view; Silver: Streaming table; Gold: View
+- c) Bronze: Streaming table; Silver: View; Gold: Streaming table
+- d) Bronze: Streaming table; Silver: Streaming table; Gold: Materialized view
+
+**21.**
+
+A company currently stores large volumes of structured and unstructured data in cloud object storage. However, data engineers frequently encounter:
+
+- unexpected schema changes to tables
+- failed or conflicting updates during concurrent writes
+- downstream reporting inconsistencies caused by partial data updates
+
+The company wants to continue using cloud object storage while improving reliability for analytical workloads.
+
+Which technology best addresses these requirements?
+
+- a) Delta Lake
+- b) Unity Catalog
+- c) Delta Live Tables
+- d) Parquet
+
+**22.**
+
+A data engineering team deploys the same Declarative Automation Bundle across development, test, and production environments.
+
+The engineering team wants:
+
+- smaller clusters in development
+- larger clusters in production
+- different job schedules in each environment
+- the same underlying codebase to be reused across all environments
+
+Which approach best meets these requirements?
+
+- a) Maintain separate Declarative Automation Bundle configurations for development, test, and production environments.
+- b) Use target-specific overrides within the Declarative Automation Bundle to customize environment-specific deployment settings.
+- c) Maintain separate deployment branches for development, test, and production environments with environment-specific configurations.
+- d) Parameterize cluster and schedule settings directly inside notebooks and pass environment values during execution.
+
+**23.**
+
+A data engineering team is building a Gold customer analytics table from a Silver transactions table named retail.silver.transactions.
+
+The Silver table contains:
+
+- customer_id
+- transaction_amount
+
+The business wants a Gold table that contains:
+
+- the total number of transactions for each customer
+- the average transaction amount for each customer
+
+Which PySpark code snippet best meets these requirements?
+
+- a)
+
+  ```python
+  from pyspark.sql.functions import count, avg
+
+  gold_df = (
+      spark.read.table("retail.silver.transactions")
+      .groupBy("customer_id")
+      .agg(
+          countDistinct("transaction_amount").alias("total_transactions"),
+          avg("customer_id").alias("avg_transaction_amount")
+      )
+  )
+  ```
+
+- b)
+
+  ```python
+  from pyspark.sql.functions import count, avg
+
+  gold_df = (
+      spark.read.table("retail.silver.transactions")
+      .agg(
+          count("*").alias("total_transactions"),
+          avg("transaction_amount").alias("avg_transaction_amount")
+      )
+  )
+  ```
+
+- c)
+
+  ```python
+  from pyspark.sql.functions import count, avg
+
+  gold_df = (
+      spark.read.table("retail.silver.transactions")
+      .groupBy("transaction_amount")
+      .agg(
+          count("*").alias("total_transactions"),
+          avg("transaction_amount").alias("avg_transaction_amount")
+      )
+  )
+  ```
+
+- d)
+
+  ```python
+  from pyspark.sql.functions import count, avg
+
+  gold_df = (
+      spark.read.table("retail.silver.transactions")
+      .groupBy("customer_id")
+      .agg(
+          count("*").alias("total_transactions"),
+          avg("transaction_amount").alias("avg_transaction_amount")
+      )
+  )
+  ```
+
+**24.**
+
+A data engineering team runs large Spark-based batch ETL pipelines overnight in Databricks to process clickstream and transaction data. The pipelines execute for several hours and process terabytes of data each night.
+
+The workloads are designed to be fault tolerant, and occasional task retries do not impact overall pipeline completion.
+
+Management wants to reduce infrastructure cost for these workloads while still maintaining scalable distributed processing capacity.
+
+Which compute configuration best supports these requirements?
+
+- a) Use a smaller fixed-size cluster
+- b) Enable Photon for all workloads
+- c) Use spot instances for worker nodes
+- d) Use on-demand instances for worker nodes
+
+**25.**
+
+A data engineering team is troubleshooting a Lakeflow Job that uses a job cluster.
+
+The job fails before any notebook code starts running.
+
+Which issue is the most likely cause of the job failure?
+
+- a) A Spark transformation inside the notebook caused excessive shuffle operations.
+- b) A Bronze table referenced by the notebook does not exist.
+- c) The Lakeflow Job exceeded the configured task retry limit.
+- d) An error in the init script is preventing the cluster from starting successfully.
+
+**26.**
+
+A data engineering team is implementing a CI/CD workflow for deploying Declarative Automation Bundles to the production environment.
+
+The engineering team wants the workflow to identify bundle configuration issues and deploy the bundle to production if there are no issues
+
+Which sequence of Databricks CLI commands best meets these requirements?
+
+- a) databricks bundle [validate, deploy] --target prod
+- b) databricks bundle deploy --target prod, then databricks bundle validate
+- c) databricks bundle [deploy, validate] --target prod
+- d) databricks bundle validate, then databricks bundle deploy --target prod
+
+**27.**
+
+A central platform team maintains a certified customer_profile delta table that is refreshed by a separate upstream pipeline whenever CRM data changes.
+
+A downstream marketing analytics team has its own Lakeflow Job that builds campaign segmentation tables using data from customer_profile.
+
+The marketing team does not control the upstream pipeline schedule and wants their job to:
+
+- execute as soon as customer_profile is updated
+- ensure downstream processing uses the latest certified customer data
+
+Which trigger type best meets these requirements?
+
+- a) Configure the Lakeflow Job to run on a continuous trigger to process the table as soon as it is refreshed.
+- b) Configure the Lakeflow Job using a file arrival trigger on the storage location of the customer_profile table.
+- c) Configure the Lakeflow Job using a scheduled hourly trigger.
+- d) Configure the Lakeflow Job using a table update trigger on the customer_profile table.
+
+**28.**
+
+A data engineering team wants to deploy a Declarative Automation Bundle to the production environment as part of an automated CI/CD workflow.
+
+Which Databricks CLI command best meets this requirement?
+
+- a) databricks bundle deploy --env prod
+- b) databricks bundle deploy
+- c) databricks bundle deploy prod
+- d) databricks bundle deploy --target prod
+
+**29.**
+
+A data engineering team is building a Lakeflow Job to process financial reconciliation data.
+
+The workflow must run:
+
+- on the 1st and 16th day of every month
+- at both 10:00 AM and 4:00 PM UTC
+
+Which approach best meets these requirements?
+
+- a) Configure a file arrival trigger on the reconciliation data location.
+- b) Configure a scheduled trigger using the standard scheduling options in the Lakeflow Jobs UI.
+- c) Configure a table update trigger on the reconciliation tables.
+- d) Configure a scheduled trigger using a CRON expression.
+
+**30.**
+
+A data engineering team has separated its Medallion architecture into three independent Lakeflow Jobs:
+
+- bronze_ingestion_job
+- silver_transformation_job
+- gold_reporting_job
+
+The engineering team wants:
+
+- the Silver job to execute automatically after the Bronze job completes successfully
+- the Gold job to execute automatically after the Silver job completes successfully
+
+Which approach best meets these requirements?
+
+- a) Create a master notebook that executes all Bronze, Silver, and Gold notebooks sequentially using %run commands.
+- b) Create another Lakeflow Job to include all the tasks from Bronze, Silver, and Gold Jobs
+- c) Create another Lakeflow Job with Run Job tasks to execute the Bronze, Silver, and Gold Lakeflow Jobs sequentially.
+- d) Configure separate scheduled triggers for each Lakeflow Job with considerable delay between them
+
+**31.**
+
+A manufacturing company is building a Silver machine alert dataset using PySpark.
+
+The team has two DataFrames:
+
+- machines_df: contains registered machine details
+- alerts_df: contains machine alert events
+
+The business requires the final Silver dataset to include every alert event, even if some alerts reference machines that no longer exist in the machine registry. If machine details exist, they should be included alongside the alert information.
+
+Which join best meets this requirement?
+
+- a)
+
+  ```python
+  silver_df = machines_df.join(
+      alerts_df,
+      machines_df.machine_id == alerts_df.machine_id,
+      "inner"
+  )
+  ```
+
+- b)
+
+  ```python
+  silver_df = machines_df.crossJoin(alerts_df)
+  ```
+
+- c)
+
+  ```python
+  silver_df = machines_df.join(
+      alerts_df,
+      machines_df.machine_id == alerts_df.machine_id,
+      "right"
+  )
+  ```
+
+- d)
+
+  ```python
+  silver_df = machines_df.join(
+      alerts_df,
+      machines_df.machine_id == alerts_df.machine_id,
+      "left"
+  )
+  ```
+
+**32.**
+
+A data engineering team is troubleshooting a Spark workload running large joins and aggregations on a multi-node cluster.
+
+The team notices:
+
+- very uneven task execution times
+- some executors finishing quickly while others run significantly longer
+- overall slow completion of shuffle stages
+
+After reviewing the Spark UI, the engineers suspect that a small number of partitions contain significantly more data than others.
+
+Which issue is the workload most likely experiencing?
+
+- a) Broadcast threshold overflow
+- b) Driver memory fragmentation
+- c) Excessive caching
+- d) Data skew
+
+**33.**
+
+A data engineering team manages a large external Delta table in Unity Catalog named finance.gold.transactions.
+
+The engineering team wants to migrate the table to a Unity Catalog managed table in order to take advantage of features such as:
+
+- Predictive Optimization
+- automatic maintenance operations
+- managed storage lifecycle
+
+At the same time, the engineering team wants to avoid recreating the table using CREATE TABLE AS SELECT because they want to preserve existing metadata and minimize migration disruption.
+
+Which command best meets these requirements?
+
+- a)
+
+  ```sql
+  ALTER TABLE finance.gold.transactions
+  CHANGE MANAGED;
+  ```
+
+- b)
+
+  ```sql
+  CONVERT TO DELTA finance.gold.transactions;
+  ```
+
+- c)
+
+  ```sql
+  ALTER TABLE finance.gold.transactions
+  SET MANAGED;
+  ```
+
+- d)
+
+  ```sql
+  ALTER TABLE finance.gold.transactions
+  AS MANAGED;
+  ```
+
+**34.**
+
+A retail company maintains two Silver tables:
+
+- online_customers containing customers who have placed online orders
+- store_customers containing customers who have made in-store purchases
+
+The analytics team wants to create a Gold dataset that includes all customers from both tables, regardless of whether a matching customer exists in the other table.
+
+Which PySpark join best meets this requirement?
+
+- a)
+
+  ```python
+  gold_df = online_customers.join(
+      store_customers,
+      "customer_id",
+      "inner"
+  )
+  ```
+
+- b)
+
+  ```python
+  gold_df = online_customers.join(
+      store_customers,
+      "customer_id",
+      "left"
+  )
+  ```
+
+- c)
+
+  ```python
+  gold_df = online_customers.join(
+      store_customers,
+      "customer_id",
+      "full"
+  )
+  ```
+
+- d)
+
+  ```python
+  gold_df = online_customers.join(
+      store_customers,
+      "customer_id",
+      "right"
+  )
+  ```
+
+**35.**
+
+A financial services company regularly transfers CSV files via SFTP to provide regulators with quarterly reports. This approach is slow, error-prone, and regulators often work with outdated data.
+
+The company has enabled Unity Catalog in Databricks and wants to provide regulators with live, read-only access to selected Lakehouse tables without creating copies of the data.
+
+Which feature should they use?
+
+- a) Unity Catalog Volumes
+- b) Delta Sharing
+- c) Lakehouse Federation
+- d) External Locations
+
+**36.**
+
+A data engineering team is developing ETL pipelines in Databricks.
+
+Several engineers work collaboratively in notebooks throughout the day.
+
+The team requires a compute environment that supports:
+
+- interactive notebook development
+- multiple users attaching to the same compute
+- shared library configurations
+- collaborative development workflows
+
+Which compute option is most appropriate?
+
+- a) SQL warehouse
+- b) All-purpose compute
+- c) Serverless compute
+- d) Job compute
+
+**37.**
+
+Two data engineers are working on the same notebook inside a Databricks Git Folder connected to a shared Git repository.
+
+One engineer commits and pushes changes to the remote branch. The second engineer, unaware of the new commits, attempts to push their own notebook changes without pulling the latest updates first.
+
+The second engineer receives an error indicating that their branch is behind the remote branch.
+
+Why is this error occurring, and how should the engineer resolve it?
+
+- a) The engineer attempted to push notebook changes from a cluster that was not synchronized with the Databricks control plane.
+- b) Databricks Git Folders do not support multiple engineers editing the same notebook simultaneously, so the notebook must be locked before changes can be pushed.
+- c) The remote branch contains newer commits that are missing locally, so the engineer must pull the latest changes and resolve any merge conflicts before pushing again.
+- d) The notebook was committed using incorrect Git credentials, so the engineer must reconnect the Databricks Git Folder to the repository.
+
+**38.**
+
+A team uses Lakeflow Jobs to refresh dashboards for three business units.
+
+Each dashboard refresh is implemented as a separate task, and all three tasks run in parallel.
+
+The team wants to receive a single success notification only after all dashboard refreshes have completed successfully. They do not want to create additional tasks that perform no business processing.
+
+What is the best way to configure the workflow?
+
+- a) Create a final notification task that depends on all three dashboard refresh tasks and configure the notification on that task.
+- b) Configure a job-level success notification for the Lakeflow Job.
+- c) Configure a webhook notification inside each dashboard refresh notebook.
+- d) Configure a success notification on each dashboard refresh task.
+
+**39.**
+
+A media company receives continuously arriving nested JSON clickstream files in a Unity Catalog Volume.
+
+The data engineering team wants the Auto Loader pipeline to:
+
+- incrementally process newly arriving files
+- track schema information over time
+- stop the ingestion pipeline if unexpected new columns appear in incoming data
+
+Which code snippet best meets these requirements?
+
+- a)
+
+  ```python
+  df = (
+      spark.read
+          .format("cloudFiles")
+          .option("cloudFiles.format", "json")
+          .option("cloudFiles.schemaEvolutionMode", "failOnNewColumns")
+          .load("/Volumes/media/landing/clickstream")
+  )
+  ```
+
+- b)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("json")
+          .option("cloudFiles.schemaLocation", "/Volumes/media/checkpoints/clickstream_schema")
+          .option("cloudFiles.schemaEvolutionMode", "failOnNewColumns")
+          .load("/Volumes/media/landing/clickstream")
+  )
+  ```
+
+- c)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("cloudFiles")
+          .option("format", "json")
+          .option("schemaLocation", "/Volumes/media/checkpoints/clickstream_schema")
+          .option("schemaEvolutionMode", "failOnNewColumns")
+          .load("/Volumes/media/landing/clickstream")
+  )
+  ```
+
+- d)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("cloudFiles")
+          .option("cloudFiles.format", "json")
+          .option("cloudFiles.schemaLocation", "/Volumes/media/checkpoints/clickstream_schema")
+          .option("cloudFiles.schemaEvolutionMode", "failOnNewColumns")
+          .load("/Volumes/media/landing/clickstream")
+  )
+  ```
+
+**40.**
+
+A logistics company receives continuous vehicle telemetry events through an Apache Kafka topic named vehicle_telemetry.
+
+The data engineering team wants to build a streaming ingestion pipeline that:
+
+- reads events continuously from Kafka
+- subscribes to the correct Kafka topic
+- starts processing only new events arriving after the stream starts
+
+Which code snippet best meets these requirements?
+
+- a)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("json")
+          .option("kafka.bootstrap.servers", "broker1:9092")
+          .option("subscribe", "vehicle_telemetry")
+          .option("startingOffsets", "latest")
+          .load()
+  )
+  ```
+
+- b)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("kafka")
+          .option("bootstrap.servers", "broker1:9092")
+          .option("topic", "vehicle_telemetry")
+          .option("startingOffset", "latest")
+          .load()
+  )
+  ```
+
+- c)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("kafka")
+          .option("kafka.bootstrap.servers", "broker1:9092")
+          .option("subscribe", "vehicle_telemetry")
+          .option("startingOffsets", "latest")
+          .load()
+  )
+  ```
+
+- d)
+
+  ```python
+  df = (
+      spark.readStream
+          .format("kafka")
+          .option("kafka.bootstrap.servers", "broker1:9092")
+          .option("subscribe", "vehicle_telemetry")
+          .option("startingOffsets", "earliest")
+          .load()
+  )
+  ```
+
+**41.**
+
+A data engineering team is troubleshooting a slow Lakeflow Job that processes a large fact table join.
+
+While reviewing the Spark UI, the engineering team notices:
+
+- high spill-to-disk metrics during shuffle stages
+- increased disk I/O
+- failed tasks during shuffle processing
+
+Which issue is the most likely cause of this behavior?
+
+- a) Cluster node failures.
+- b) Large number of shuffle partitions.
+- c) Excessive task dependency in the Lakeflow Job.
+- d) Out-of-memory issues caused by insufficient executor memory.
+
+**42.**
+
+A data engineering team is building a Silver orders table using Lakeflow Spark Declarative Pipelines.
+
+The Bronze orders table contains some records with:
+
+- NULL order_id values
+- negative quantity values
+
+The team wants to:
+
+- continue processing all records into the Silver table
+- track both data quality issues independently in pipeline metrics
+- avoid failing the pipeline update
+
+Which TWO code snippets best meet these requirements?
+
+- a)
+
+  ```python
+  @dp.table
+  @dp.expect("valid_order_id", "order_id IS NULL")
+  @dp.expect("valid_quantity", "quantity < 0")
+  def silver_orders():
+      return spark.read.table("formula1.bronze.orders")
+  ```
+
+- b)
+
+  ```python
+  @dp.table
+  @dp.expect("valid_order_id", "order_id IS NOT NULL")
+  @dp.expect("valid_quantity", "quantity > 0")
+  def silver_orders():
+      return spark.read.table("formula1.bronze.orders")
+  ```
+
+- c)
+
+  ```python
+  rules = {
+      "valid_order_id": "order_id IS NOT NULL",
+      "valid_quantity": "quantity > 0"
+  }
+
+  @dp.table
+  @dp.expect_all(rules)
+  def silver_orders():
+      return spark.read.table("formula1.bronze.orders")
+  ```
+
+- d)
+
+  ```python
+  @dp.table
+  @dp.expect_or_warn("valid_order_id", "order_id IS NOT NULL")
+  @dp.expect_or_warn("valid_quantity", "quantity > 0")
+  def silver_orders():
+      return spark.read.table("formula1.bronze.orders")
+  ```
+
+**43.**
+
+A company uses a Lakeflow Connect database connector to continuously ingest changes from a PostgreSQL operational database into Delta tables.
+
+The engineering team wants to understand which Lakeflow Connect component is responsible for continuously capturing database snapshots, change logs, and metadata from the source database and writing the extracted data into staging storage.
+
+Which component performs this responsibility?
+
+- a) Lakeflow Jobs
+- b) Staging storage
+- c) Ingestion gateway
+- d) Lakeflow Spark Declarative Pipelines
+
+**44.**
+
+A data engineering team manages deployments using custom Databricks REST API scripts. The process is slow, difficult to maintain, and requires engineers to work directly with low-level API calls.
+
+The engineering team wants:
+
+- a native and supported deployment approach
+- repeatable deployments across development, test, and production environments
+- a simpler way to package and deploy Databricks projects within CI/CD workflows
+
+Which approach best meets these requirements?
+
+- a) Use DBX from Databricks Labs to package and deploy Databricks projects.
+- b) Use Declarative Automation Bundles to package and deploy Databricks projects across environments.
+- c) Continue using Databricks REST APIs and expand the deployment scripts for each environment.
+- d) Use Terraform to deploy Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, and notebooks as infrastructure resources.
+
+**45.**
+
+A data engineering team enables Predictive Optimization for several Unity Catalog tables used in a reporting workload.
+
+After a few days, the engineering team notices that some tables are automatically optimized while others are not.
+
+Why is this behavior occurring?
+
+- a) Predictive Optimization only runs on tables referenced by Lakeflow Jobs.
+- b) Predictive Optimization only supports Unity Catalog managed tables.
+- c) Predictive Optimization only supports Delta tables that use Liquid Clustering.
+- d) Predictive Optimization requires all tables to be partitioned before optimization can occur.
+
+**46.**
+
+A data governance team wants to centrally enforce the following policies across multiple Unity Catalog tables:
+
+- finance users should see unmasked financial data
+- non-finance users should see masked values
+- regional users should only see rows belonging to their assigned region
+- policies should scale across many tables without manually configuring rules on each table individually
+
+Which Unity Catalog capability best meets these requirements?
+
+- a) Dynamic views
+- b) Table ACLs
+- c) Role-Based Access Control (RBAC) policies
+- d) Attribute-Based Access Control (ABAC) policies
+
+**47.**
+
+A finance organization needs to ingest data nightly from an enterprise Oracle database into Delta tables in Databricks.
+
+The engineering team wants to:
+
+- execute custom SQL queries against the source database
+- apply custom transformation logic inside notebooks
+
+Which approach best fits these requirements?
+
+- a) Use Auto Loader for database ingestion
+- b) Use COPY INTO from the Oracle database
+- c) Use Delta Sharing recipients
+- d) Use JDBC ingestion inside notebooks
+
+**48.**
+
+A manufacturing company ingests nested IoT telemetry data into a Bronze table using PySpark.
+
+Each record contains a nested array column named sensor_batches.
+
+For example:
+
+```json
+{
+  "machine_id": "M101",
+  "sensor_batches": [[12.1, 13.5], [14.2, 11.8]]
+}
+```
+
+The engineering team wants the Silver table to contain one row per individual sensor reading as below.
+
+```
+machine_id | sensor_reading
+----------------------------
+M101       | 12.1
+M101       | 13.5
+M101       | 14.2
+M101       | 11.8
+```
+
+Which transformation best meets this requirement?
+
+- a)
+
+  ```python
+  silver_df = bronze_df.withColumn(
+      "sensor_reading",
+      explode(col("sensor_batches"))
+  )
+  ```
+
+- b)
+
+  ```python
+  silver_df = bronze_df.withColumn(
+      "sensor_reading",
+      flatten(explode(col("sensor_batches")))
+  )
+  ```
+
+- c)
+
+  ```python
+  silver_df = bronze_df.withColumn(
+      "sensor_reading",
+      explode(flatten(col("sensor_batches")))
+  )
+  ```
+
+- d)
+
+  ```python
+  silver_df = bronze_df.withColumn(
+      "sensor_reading",
+      flatten(col("sensor_batches"))
+  )
+  ```
+
+**49.**
+
+A data engineering team manages a Declarative Automation Bundle (DAB) that deploys the same Lakeflow Job to development, test, and production environments.
+
+The Lakeflow Job reads data from a Unity Catalog catalog named dev_catalog in development, test_catalog in test, and prod_catalog in production.
+
+The team wants to maintain a single codebase and a single bundle definition while ensuring the correct catalog is used in each environment during deployment.
+
+Which approach best meets these requirements?
+
+- a) Maintain three separate copies of the Declarative Automation Bundle, one for each environment.
+- b) Create three Git branches named dev, test, and prod, each containing a different catalog name in the bundle configuration.
+- c) Store the catalog name directly in the notebook code and manually edit it before each deployment.
+- d) Define a bundle variable for the catalog name and use target-specific overrides for each environment.
+
+**50.**
+
+A data engineering team is onboarding data from an external cloud storage into Unity Catalog.
+
+The security team wants to:
+
+- define the cloud authentication mechanism in Unity Catalog
+- reuse the same authentication object across multiple containers in that storage account
+
+Which Unity Catalog object best meets these requirements?
+
+- a) External Storage
+- b) Unity Catalog Volume
+- c) External Location
+- d) Storage Credential
+
+**51.**
+
+A data engineering team manages a Unity Catalog table named sales.gold.orders.
+
+The engineering team wants to implement the following requirements:
+
+- regional managers should only see orders for their own region
+- non-manager users should not see the profit_margin column
+- users should query a single governed object instead of accessing the base table directly
+- the filtering and masking logic should be implemented together in one layer
+
+Which approach best meets these requirements?
+
+- a) Security views
+- b) Column masks
+- c) Row filters
+- d) Dynamic views
+
+**52.**
+
+A healthcare organization has created the following row filter function:
+
+```sql
+CREATE FUNCTION hospital_row_filter(hospital_id STRING)
+RETURN CASE
+  WHEN is_account_group_member('hospital_admins') THEN TRUE
+  WHEN is_account_group_member('hospital_a_staff') THEN hospital_id = 'A'
+  WHEN is_account_group_member('hospital_b_staff') THEN hospital_id = 'B'
+  ELSE FALSE
+END;
+```
+
+The function should be applied to the table healthcare.silver.patient_records so that row-level security is enforced whenever users query the table.
+
+Which SQL statement should be used?
+
+- a)
+
+  ```sql
+  ALTER TABLE healthcare.silver.patient_records
+  ADD ROW FILTER hospital_row_filter
+  ON (hospital_id);
+  ```
+
+- b)
+
+  ```sql
+  ALTER TABLE healthcare.silver.patient_records
+  APPLY ROW FILTER hospital_row_filter
+  ON (hospital_id);
+  ```
+
+- c)
+
+  ```sql
+  ALTER TABLE healthcare.silver.patient_records
+  ENABLE ROW FILTER hospital_row_filter
+  ON (hospital_id);
+  ```
+
+- d)
+
+  ```sql
+  ALTER TABLE healthcare.silver.patient_records
+  SET ROW FILTER hospital_row_filter
+  ON (hospital_id);
+  ```
+
+**53.**
+
+A data engineering team has a Lakeflow Job with the following task dependencies:
+
+```
+ingest_customers ──→ build_silver_customers ──┐
+                                              ↓
+                                           build_gold_sales
+                                              ↑
+ingest_orders ─────→ build_silver_orders ─────┘
+```
+
+During one execution:
+
+- build_silver_customers completed successfully
+- build_silver_orders failed after exhausting all configured retries
+
+Later, the engineering team notices that build_gold_sales still executed successfully but produced only partial downstream data.
+
+Which Run if conditions on the dependencies to build_gold_sales could have caused this behavior?
+
+Select TWO answers.
+
+- a) All failed
+- b) At least one succeeded
+- c) All done
+- d) All succeeded
+
+**54.**
+
+A retail company is building a Gold customer analytics dataset using PySpark.
+
+The analytics team needs an estimate of the number of unique customers who placed orders during the last 12 months. The dataset contains billions of records, and the engineering team wants a faster aggregation with lower resource usage instead of performing a full exact distinct count.
+
+Which aggregation function best meets this requirement?
+
+- a)
+
+  ```python
+  sales_df.select(
+      count_distinct("customer_id")
+  )
+  ```
+
+- b)
+
+  ```python
+  sales_df.select(
+      count(distinct("customer_id"))
+  )
+  ```
+
+- c)
+
+  ```python
+  sales_df.select(
+      count("customer_id")
+  )
+  ```
+
+- d)
+
+  ```python
+  sales_df.select(
+      approx_count_distinct("customer_id")
+  )
+  ```
+
+**55.**
+
+An IoT data engineering team is troubleshooting a Lakeflow Job that joins a large sensor_readings table with a small device_metadata lookup table.
+
+While reviewing the Spark UI, the engineering team notices:
+
+- both tables are being shuffled during the join
+- the device_metadata table is only a few megabytes in size
+- the join stage is taking longer than expected
+
+The engineering team wants to reduce network shuffle during the join operation.
+
+Which optimization is the most appropriate?
+
+- a) Run OPTIMIZE on both tables before executing the join.
+- b) Use a broadcast join for the device_metadata lookup table.
+- c) Enable Liquid Clustering on the sensor_readings table.
+- d) Increase the number of shuffle partitions.
+
+---
+
+## Answer key
+
+> [!success]- Show answers
+> **1. a** · §7
+>
+> Unity Catalog supports privilege inheritance through its securable object hierarchy. Granting SELECT on the schema allows child tables within the schema to inherit the privilege automatically, including tables created later. This reduces the operational overhead of granting privileges table by table.
+>
+> - **a)** Granting SELECT at the schema level allows the privilege to be inherited by tables created within the schema, including future tables.
+> - **b)** USE SCHEMA allows users to access objects within the schema hierarchy, but it does not grant permission to query table data.
+> - **c)** User-defined functions are used for data transformation or reusable query logic, not for automatically managing Unity Catalog privileges.
+> - **d)** CREATE TABLE allows users to create new tables in the schema, but it does not grant permission to query existing or future tables.
+>
+> **2. a** · §1
+>
+> Serverless compute automatically provisions infrastructure, scales resources based on workload demand and reduces manual compute management. The question also tests familiarity with actual Databricks compute terminology versus plausible but non-existent platform terminology.
+>
+> - **a)** Serverless compute automatically provisions and scales infrastructure based on workload demand while reducing the need for manual compute management.
+> - **b)** Elastic Compute is not a Databricks compute option that provides the fully managed serverless operational model described in the scenario.
+> - **c)** All-purpose compute supports interactive notebook workloads and collaborative development, but teams are still responsible for managing compute configuration and lifecycle behavior more directly than with serverless compute.
+> - **d)** Compute Pools is not a Databricks compute option designed to provide fully managed serverless-style infrastructure behavior for analytics workloads.
+>
+> **3. d** · §7
+>
+> Row filters in Unity Catalog provide centralized row-level security enforcement. All users query the same table directly, the visible rows change automatically depending on the user, and filtering is centrally enforced. Unlike dynamic views, row filters enforce security policies directly on the table without requiring users to query separate views.
+>
+> - **a)** Adaptive Query Execution is a Spark query optimization feature and does not provide row-level security controls.
+> - **b)** Dynamic views can implement row-level filtering, but users would need to query the view instead of directly querying the table.
+> - **c)** Column masks protect sensitive column values but do not restrict which rows users can access.
+> - **d)** Row filters allow Unity Catalog to automatically restrict visible rows based on user or group context whenever users query the table directly.
+>
+> **4. a** · §3
+>
+> Spark can optimize joins by distributing a smaller DataFrame to all executors instead of shuffling both sides. spark.sql.autoBroadcastJoinThreshold controls the maximum size of a DataFrame that Spark will automatically broadcast. Increasing it lets Spark apply the optimization to larger lookup tables when sufficient executor memory is available.
+>
+> - **a)** spark.sql.autoBroadcastJoinThreshold controls the maximum size of a DataFrame that Spark can automatically broadcast during join operations.
+> - **b)** spark.sql.shuffle.partitions controls the number of partitions used during shuffle operations such as joins and aggregations, but it does not control when Spark automatically broadcasts small DataFrames.
+> - **c)** spark.executor.memory controls the amount of memory allocated to executors but does not determine when Spark automatically applies broadcast join optimization.
+> - **d)** spark.default.parallelism controls the default parallelism level for certain Spark operations and is not responsible for automatic join strategy selection.
+>
+> **5. b** · §6
+>
+> Liquid Clustering is a Delta Lake optimization feature designed to improve data layout flexibility. Traditional partitioning becomes difficult to maintain when query patterns change frequently, access patterns evolve, or partition design requirements become unpredictable.
+>
+> - **a)** Adaptive Query Execution dynamically optimizes Spark query execution at runtime but does not manage Delta table clustering strategies.
+> - **b)** Liquid Clustering provides flexible clustering for Delta tables without relying heavily on static partitioning strategies, making it better suited for evolving query patterns.
+> - **c)** Broadcast joins optimize joins involving small lookup tables but do not provide flexible long-term data layout management.
+> - **d)** Predictive Optimization automates maintenance operations such as OPTIMIZE, VACUUM, and ANALYZE but does not replace clustering or partitioning strategies.
+>
+> **6. c** · §4
+>
+> Lakeflow Jobs supports iterative workflow execution using For each tasks. A For each task allows the same downstream task to execute repeatedly using different parameter values from a collection. This avoids duplicated orchestration logic and scales easily if additional regions are added later.
+>
+> - **a)** Although Run Job tasks can execute parameterized jobs, this approach still requires creating separate orchestration logic for each region rather than dynamically iterating through a collection.
+> - **b)** Although this approach works functionally, it duplicates orchestration logic and increases workflow maintenance overhead.
+> - **c)** A For each task allows Lakeflow Jobs to dynamically iterate through a collection of values and repeatedly execute the same downstream task using different parameters.
+> - **d)** If/else tasks are designed for conditional branching rather than iterative execution across multiple parameter values.
+>
+> **7. a** · §3
+>
+> Materialized Views are useful when complex aggregations are queried repeatedly and query performance is important. Unlike a standard view, which recomputes results whenever it is queried, a Materialized View stores and maintains the computed results and is refreshed automatically as source data changes.
+>
+> - **a)** A Materialized View stores precomputed query results and automatically refreshes them as source data changes. This reduces the amount of computation required when users repeatedly query the same aggregated data.
+> - **b)** A temporary view exists only within the current session and is not designed for persistent reporting workloads.
+> - **c)** A standard view stores only the query definition. The aggregation is recalculated each time the view is queried, which can increase query latency for large datasets.
+> - **d)** A Streaming Table is designed for incrementally processing and maintaining data from streaming or append-based sources. The primary requirement in this scenario is accelerating repeated analytical queries against aggregated data.
+>
+> **8. d** · §3
+>
+> Continuous pipeline mode is designed for low-latency streaming workloads. To keep latency low, compute resources remain active continuously, so costs continue even during idle periods. This typically results in higher compute costs than triggered mode, which is often preferred when data arrives periodically and low latency is not required.
+>
+> - **a)** Auto Loader metadata management does not itself explain sustained compute costs during periods with no incoming data.
+> - **b)** Lakeflow Spark Declarative Pipelines does not repeatedly reload historical source data during idle periods unless configured to do so.
+> - **c)** Checkpointing helps track streaming progress and recovery state but does not control compute shutdown behavior in continuous mode.
+> - **d)** Continuous pipeline mode keeps compute resources active so the pipeline remains ready to process newly arriving data with low latency.
+>
+> **9. a** · §1
+>
+> Unity Catalog provides a centralized governance layer: consistent permissions across workspaces, central lineage tracking, better auditing visibility and simpler governance administration.
+>
+> - **a)** Unity Catalog provides centralized governance, access control, lineage tracking, and auditing capabilities across Databricks workspaces. It helps organizations standardize governance management and simplify cross-workspace data access control.
+> - **b)** Delta Lake provides transactional reliability and table management capabilities, but it does not centrally manage governance, permissions, lineage, or auditing across multiple workspaces.
+> - **c)** Photon improves query execution performance for supported workloads, but it does not provide governance or centralized access management capabilities.
+> - **d)** Delta Live Tables (aka Lakeflow Spark Declarative Pipelines) simplifies the development and management of data pipelines, but it does not provide centralized governance or lineage management across workspaces.
+>
+> **10. a** · §2
+>
+> As storage locations grow, repeatedly scanning directories for new files increases ingestion overhead. File notification mode improves scalability by reducing directory scanning and using cloud-native event notifications for new file discovery.
+>
+> - **a)** File notification mode uses cloud-native notification services to identify newly arrived files instead of repeatedly scanning large storage directories. This helps improve scalability and reduce file discovery overhead.
+> - **b)** Directory listing mode repeatedly scans cloud storage locations to identify new files. While suitable for many workloads, it can become less efficient as directories grow to millions of files.
+> - **c)** Schema inference helps determine the structure of incoming data files, but it does not optimize file discovery behavior for large cloud storage directories.
+> - **d)** Checkpointing tracks streaming ingestion progress between runs, but it does not reduce file discovery overhead during Auto Loader ingestion.
+>
+> **11. c** · §1
+>
+> Key requirements: collaborative interactive notebook development, custom init scripts during startup, proprietary libraries on all nodes, consistent environment configuration. Job Compute can support the customization but is optimized for scheduled and automated execution rather than collaborative development. All-purpose Compute provides a shared development environment while allowing control over runtime configuration and installed libraries.
+>
+> - **a)** SQL Warehouses are designed primarily for SQL analytics workloads and are not intended for interactive notebook-based development with custom runtime configuration requirements.
+> - **b)** Job Compute supports custom libraries and init scripts and is well suited for automated production workloads. However, the scenario describes multiple developers working collaboratively and interactively in notebooks during development and testing. All-purpose Compute is designed specifically for these interactive, shared development environments.
+> - **c)** All-purpose Compute supports collaborative interactive notebook development while allowing engineering teams to configure custom init scripts and install required libraries across the environment.
+> - **d)** Serverless Compute reduces infrastructure management overhead, but workloads that depend on custom init scripts and startup environment customization may not be suitable candidates.
+>
+> **12. c** · §1
+>
+> Delta Lake Time Travel allows teams to access historical versions of tables, recover from accidental updates or deletions, and audit how data changed over time. VACUUM removes older data files no longer required by Delta Lake; it is for storage cleanup and retention management, and removing old files can reduce the history available for Time Travel.
+>
+> - **a)** Delta Caching improves query performance by caching frequently accessed data locally on compute resources. It does not provide table recovery or historical version access capabilities.
+> - **b)** VACUUM removes older data files that are no longer required by Delta Lake. It is used for storage cleanup and retention management rather than historical table recovery.
+> - **c)** Time Travel allows users to query and restore previous versions of Delta tables. This supports recovery from accidental changes, historical auditing, and access to earlier table states.
+> - **d)** Photon improves query execution performance for supported workloads, but it does not provide historical table versioning or recovery functionality.
+>
+> **13. d** · §2
+>
+> By default, Spark expects JSON files to contain one JSON record per line. When a file contains a single JSON document formatted across multiple lines, setting `.option("multiLine", "true")` lets Spark parse it correctly.
+>
+> - **a)** inferSchema controls schema inference behavior, not how multiline JSON documents are parsed.
+> - **b)** mergeSchema is used for schema merging behavior, commonly during Delta operations, rather than multiline JSON parsing.
+> - **c)** jsonDoc is not a valid option. It does not affect multiline JSON parsing behavior.
+> - **d)** multiLine = true allows Spark to correctly parse JSON documents that span multiple lines within a single file.
+>
+> **14. d** · §2
+>
+> COPY INTO is designed for incremental ingestion of files from cloud object storage into Delta tables. It supports SQL-based ingestion, tracks previously loaded files, avoids duplicate file ingestion and suits recurring batch ingestion workflows.
+>
+> - **a)** CREATE OR REPLACE TABLE recreates the table from the source data rather than incrementally ingesting only newly arrived files.
+> - **b)** INSERT OVERWRITE replaces existing table contents and does not track previously ingested files for incremental loading.
+> - **c)** MERGE is used for row-level upsert logic rather than incremental file tracking and ingestion from cloud object storage.
+> - **d)** COPY INTO supports incremental file ingestion from cloud object storage while tracking previously loaded files to avoid duplicate processing.
+>
+> **15. b** · §1
+>
+> Different Databricks compute options are optimized for different workload types: all-purpose compute for collaborative notebook development with shared libraries, job compute for isolated scheduled production execution, single-node compute for lightweight or lower-cost experimentation.
+>
+> - **a)** Job compute is designed primarily for scheduled and automated workloads rather than collaborative notebook-based development. In addition, production ETL pipelines are generally better isolated using job compute rather than shared all-purpose compute.
+> - **b)** All-purpose compute supports shared notebook-based development environments with pre-installed libraries; job compute provides isolated environments for scheduled production ETL workloads; single-node compute is suitable for smaller-scale experimentation where minimizing infrastructure cost is important.
+> - **c)** Single-node compute is generally not the best fit for collaborative multi-user development environments with shared libraries. In addition, multi node all-purpose compute is typically not the most cost-efficient choice for lightweight experimentation workloads.
+> - **d)** SQL warehouses are optimized for SQL analytics workloads rather than notebook-based engineering development. Single-node compute is also generally not appropriate for scalable production ETL pipelines.
+>
+> **16. a** · §7
+>
+> External tables in Unity Catalog reference data stored outside Unity Catalog managed storage. The storage path must already exist, the location must be governed through Unity Catalog external location configuration, and users need privileges related to external table creation. Catalog and schema access are already configured here, so the missing privilege is the one for creating the external table.
+>
+> - **a)** Creating an external table requires the appropriate privilege to create external tables that reference externally managed cloud storage locations.
+> - **b)** READ FILES allows reading files directly from an external location but does not grant permission to create external tables.
+> - **c)** CREATE TABLE applies to standard table creation within managed storage locations but is not sufficient for creating external tables that reference external storage paths.
+> - **d)** READ VOLUME applies to Unity Catalog volumes and is unrelated to creating external tables.
+>
+> **17. d** · §3
+>
+> A common Bronze-to-Silver pattern is to remove records that do not meet minimum data quality requirements. customer_id is a required business key, so records with a missing customer_id should not be promoted. isNotNull() keeps only records with a valid customer identifier.
+>
+> - **a)** This code keeps only rows where customer_id is NULL, which is the opposite of the requirement.
+> - **b)** This code copies the Bronze data to the Silver table without removing any records that contain missing customer_id values.
+> - **c)** This code removes the entire customer_id column rather than removing rows that contain missing customer identifiers.
+> - **d)** The code filters out rows where customer_id is NULL using isNotNull() before writing the cleaned dataset to the Silver table.
+>
+> **18. c** · §7
+>
+> Row filters in Unity Catalog restrict which rows users can see. The filter function is evaluated for every row: TRUE returns the row, FALSE hides it. A row filter function provides centralized row-level security without separate tables or views for each hospital.
+>
+> - **a)** current_user() returns the username of the current user, not the groups to which the user belongs. Group-based access control should use is_account_group_member().
+> - **b)** current_user() returns the username of the current user, not the groups to which the user belongs. Group-based access control should use is_account_group_member().
+> - **c)** A row filter function must return a Boolean value. This function correctly grants full access to members of hospital_admins, Hospital A records to members of hospital_a_staff, Hospital B records to members of hospital_b_staff, and no records to all other users.
+> - **d)** This function returns string values such as 'A' and 'B' rather than Boolean expressions. Row filters must evaluate to TRUE or FALSE.
+>
+> **19. b** · §3
+>
+> SCD Type 1 processing is used when only the latest version of a record should be stored. In Lakeflow Spark Declarative Pipelines, STORED AS SCD TYPE 1 tells AUTO CDC INTO to apply incoming CDC updates by replacing existing records that share the same business key. For example, if a customer membership tier changes from Silver to Gold, the existing record is updated rather than preserving the previous version.
+>
+> - **a)** SELECT DISTINCT removes duplicate rows but does not process CDC changes or manage record versioning behavior.
+> - **b)** STORED AS SCD TYPE 1 applies incoming CDC updates by overwriting the existing version of each customer record. Only the latest version of each record is maintained.
+> - **c)** A materialized view stores query results but does not apply declarative CDC processing or SCD logic.
+> - **d)** STORED AS SCD TYPE 2 preserves historical versions of records, which is not required for this use case.
+>
+> **20. d** · §3
+>
+> Streaming tables are commonly used in Bronze and Silver layers because they support incremental processing of continuously arriving data (streaming ingestion, incremental cleansing, near real time transformations). Materialized views are commonly used in Gold layers because they store precomputed query results that improve dashboard and analytical query performance.
+>
+> - **a)** A standard view is not suitable for continuously ingesting Bronze streaming workloads, and streaming tables are generally not used for precomputed Gold analytical aggregations.
+> - **b)** Materialized views are not intended for continuously ingesting raw streaming data, and standard views do not provide precomputed BI-serving optimizations.
+> - **c)** A standard view does not provide incremental Silver-layer processing behavior, and streaming tables are typically not used as Gold-layer BI-serving aggregation objects.
+> - **d)** Streaming tables are well suited for continuously arriving Bronze and Silver workloads, while materialized views are designed for precomputed Gold-layer analytical serving workloads.
+>
+> **21. a** · §1
+>
+> Delta Lake extends cloud object storage with ACID transactions, schema enforcement, reliable concurrent write handling and consistent transactional updates. Parquet provides only the underlying storage format, while Delta Lake adds the transactional and reliability features needed for production data engineering workloads.
+>
+> - **a)** Delta Lake adds transactional reliability, schema enforcement, and concurrency control capabilities on top of cloud object storage. This helps organizations build reliable analytical platforms while continuing to use open storage systems.
+> - **b)** Unity Catalog provides centralized governance, permissions management, and lineage capabilities. It does not provide transactional storage behavior or concurrency control for tables.
+> - **c)** Delta Live Tables (aka Lakeflow Spark Declarative Pipelines) helps simplify the creation and management of data pipelines. However, the underlying transactional and reliability capabilities described in the question are provided by Delta Lake rather than the pipeline framework itself.
+> - **d)** Parquet is an open columnar file format commonly used in data lakes. However, Parquet alone does not provide transactional guarantees, concurrency management, or schema enforcement capabilities.
+>
+> **22. b** · §5
+>
+> Declarative Automation Bundles support environment-specific deployment behavior through deployment targets, variables and target-specific overrides. This lets teams reuse the same codebase across environments, customize deployment settings per environment (cluster configurations, schedules, catalog names, workspace settings) and avoid duplicate deployment configurations.
+>
+> - **a)** Maintaining separate bundle configurations increases duplication and can lead to configuration drift between environments.
+> - **b)** Target-specific overrides allow the same Declarative Automation Bundle to reuse a common codebase while customizing environment-specific deployment settings such as clusters and schedules.
+> - **c)** Separate deployment branches increase operational complexity and make environment synchronization more difficult over time.
+> - **d)** Embedding deployment configuration logic inside notebooks reduces maintainability and complicates CI/CD deployment workflows.
+>
+> **23. d** · §3
+>
+> Customer-level metrics need the data grouped by customer_id first. count() and avg() are then applied to get the total number of transactions and the average transaction amount per customer.
+>
+> - **a)** This code uses incorrect aggregation logic. It counts distinct transaction amounts rather than total transactions and attempts to calculate an average of customer_id values rather than transaction amounts.
+> - **b)** This code calculates the total transaction count and average transaction amount across the entire table. It does not produce customer-level metrics because no grouping is performed.
+> - **c)** This code groups the data by transaction amount rather than customer. As a result, the output does not provide metrics for each customer.
+> - **d)** The code groups the data by customer_id and calculates both the total number of transactions and the average transaction amount for each customer, matching the business requirements.
+>
+> **24. c** · §1
+>
+> Spot instances provide discounted compute capacity compared to on-demand instances. Because Spark workloads are distributed and fault tolerant, failed tasks can be retried automatically when spot instances are reclaimed. This suits large overnight ETL pipelines, retry-tolerant distributed workloads and non-interactive batch jobs.
+>
+> - **a)** Reducing cluster size may lower infrastructure cost, but it can also reduce scalability and increase processing time for large distributed ETL workloads processing terabytes of data.
+> - **b)** Photon improves query execution performance for supported workloads, but it does not directly reduce infrastructure cost through discounted compute pricing.
+> - **c)** Spot instances provide lower-cost compute capacity for workloads that can tolerate interruptions or retries. Large Spark-based batch ETL workloads are often suitable for spot instances because Spark can retry failed tasks and continue processing after worker interruptions.
+> - **d)** On-demand instances provide more stable compute capacity, but they are generally more expensive than spot instances. Since the workloads are fault tolerant and can tolerate retries, using spot instances is a more cost-effective option.
+>
+> **25. d** · §6
+>
+> Cluster startup failures occur before notebook code or Spark transformations begin executing. Check cluster-level issues such as init scripts, cluster configuration, runtime compatibility, installed libraries and permissions. This differs from Spark execution failures, which occur after notebook execution begins.
+>
+> - **a)** Shuffle-related Spark issues occur after notebook execution begins and Spark stages start processing data.
+> - **b)** A missing Bronze table would cause a notebook execution error after the cluster starts and the notebook begins running.
+> - **c)** Task retry limits apply during task execution and would not typically cause failures before notebook execution starts.
+> - **d)** If the job fails before notebook execution begins, the issue is likely occurring during cluster startup. Errors in init scripts can prevent the cluster from starting successfully.
+>
+> **26. d** · §5
+>
+> A common Declarative Automation Bundle CI/CD workflow: validate the bundle configuration, identify configuration issues early, then deploy after validation succeeds, using `databricks bundle validate` followed by `databricks bundle deploy --target <target_name>`.
+>
+> - **a)** validate and deploy are separate CLI commands and cannot be combined into a single command in this format.
+> - **b)** This sequence deploys the bundle before checking for configuration issues.
+> - **c)** deploy and validate are separate CLI commands and cannot be combined into a single command in this format.
+> - **d)** This sequence validates the bundle configuration first and deploys to production only if validation succeeds.
+>
+> **27. d** · §4
+>
+> Lakeflow Jobs supports scheduled, file arrival and table update triggers. Table update triggers are for data-driven orchestration where downstream jobs run automatically after upstream tables are refreshed, which fits independently managed pipelines that share certified upstream datasets.
+>
+> - **a)** Continuous execution is associated with continuously running streaming workloads rather than table update-based orchestration triggers in Lakeflow Jobs.
+> - **b)** File arrival triggers are designed for detecting newly arriving files rather than monitoring table update events.
+> - **c)** A scheduled trigger runs at fixed intervals and may not execute immediately after the upstream table is refreshed.
+> - **d)** A table update trigger automatically starts the downstream Lakeflow Job whenever the specified upstream table receives new updates.
+>
+> **28. d** · §5
+>
+> The Databricks CLI deploys bundles with `databricks bundle deploy --target <target_name>`. Targets define environment-specific settings such as workspace configuration, cluster settings, schedules, catalog names and environment variables.
+>
+> - **a)** --env is not the correct CLI option for selecting a deployment target in Declarative Automation Bundles.
+> - **b)** bundle deploy deploys the bundle using the default target configuration and does not explicitly specify the production deployment target.
+> - **c)** The deployment target must be specified using the --target option rather than as a positional argument.
+> - **d)** bundle deploy --target prod deploys the Declarative Automation Bundle using the configuration defined for the prod deployment target.
+>
+> **29. d** · §4
+>
+> Lakeflow Jobs supports scheduled triggers using CRON expressions for advanced recurring schedules: specific days, multiple times per day, complex calendar patterns. Here the workflow runs twice per day on specific days of the month.
+>
+> - **a)** File arrival triggers are designed for event-driven processing based on newly arriving files rather than fixed calendar-based schedules.
+> - **b)** The standard scheduling options in the Lakeflow Jobs UI support simpler recurring schedules but are not flexible enough for this type of advanced calendar-based scheduling requirement.
+> - **c)** Table update triggers are used for data-driven orchestration based on upstream table refreshes rather than recurring calendar schedules.
+> - **d)** CRON expressions allow Lakeflow Jobs to support advanced recurring schedules, including multiple execution times and specific days within a month.
+>
+> **30. c** · §4
+>
+> Lakeflow Jobs supports Run Job tasks for chaining independent jobs into larger orchestration workflows. Bronze, Silver and Gold orchestration logic stay separated, downstream jobs run only after upstream jobs complete successfully, and orchestration is centralized without duplicating notebook execution logic.
+>
+> - **a)** Using %run inside a master notebook is an older orchestration approach that reduces task-level monitoring, retry handling, and workflow modularity.
+> - **b)** Although a single Lakeflow Job can orchestrate multiple tasks, this approach reduces independent job-level modularity and maintainability across Medallion layers.
+> - **c)** Run Job tasks allow one Lakeflow Job to execute other Lakeflow Jobs as part of a larger orchestration workflow while preserving independent job ownership and modularity.
+> - **d)** Independent schedules can lead to timing mismatches, stale downstream processing, and orchestration reliability issues.
+>
+> **31. c** · §3
+>
+> A right join preserves all rows from the right-side DataFrame. `machines_df.join(alerts_df, join_condition, "right")` keeps every alert event from alerts_df, even when no matching machine exists in machines_df. If matching machine details are found, the machine columns are populated; otherwise they are NULL.
+>
+> - **a)** An inner join returns only records with matching machine_id values in both DataFrames. Alerts without matching machine records would be excluded.
+> - **b)** A cross join creates every possible combination of machine and alert records and does not match records using machine_id.
+> - **c)** A right join preserves all records from alerts_df while including matching machine details from machines_df when available. This ensures all alert events remain in the final Silver dataset.
+> - **d)** A left join preserves all records from machines_df, not all alert events from alerts_df.
+>
+> **32. d** · §3
+>
+> Data skew occurs when data is distributed unevenly across Spark partitions. During shuffle operations such as joins, aggregations and groupBy, a small number of partitions with much more data make some tasks run much longer, leaving executors idle and slowing overall completion.
+>
+> - **a)** Broadcast threshold settings determine when Spark automatically performs broadcast joins and are not directly related to uneven partition sizes during shuffle stages.
+> - **b)** Driver memory fragmentation is not a common Spark execution issue associated with uneven task durations across shuffle partitions.
+> - **c)** Excessive caching can increase memory usage but does not specifically explain uneven shuffle task execution times caused by imbalanced partitions.
+> - **d)** Data skew occurs when some partitions contain significantly more data than others, causing certain tasks to run much longer than the rest during joins or aggregations.
+>
+> **33. c** · §7
+>
+> Databricks converts external Delta tables into Unity Catalog managed tables with `ALTER TABLE table_name SET MANAGED;`. Compared to recreating the table with CREATE TABLE AS SELECT, this preserves existing metadata, reduces migration complexity and minimizes disruption. It applies specifically to external Delta tables managed through Unity Catalog.
+>
+> - **a)** CHANGE MANAGED is not valid Unity Catalog syntax for converting external Delta tables into managed tables.
+> - **b)** CONVERT TO DELTA converts Parquet-based tables into Delta format, but the table in this scenario is already an external Delta table.
+> - **c)** ALTER TABLE ... SET MANAGED converts an external Delta table into a Unity Catalog managed table while preserving the existing table definition and metadata.
+> - **d)** AS MANAGED is not valid syntax for altering a table into a managed table.
+>
+> **34. c** · §3
+>
+> A full outer join retains all records from both datasets regardless of whether matching keys exist in the other dataset. It is commonly used for consolidated Gold datasets that combine several business channels while keeping complete coverage of entities across all source systems.
+>
+> - **a)** An inner join returns only customers that exist in both tables. Customers that appear in only one table would be excluded.
+> - **b)** A left join preserves all customers from online_customers but excludes customers that exist only in store_customers.
+> - **c)** A full outer join preserves all customers from both tables. Matching customers are combined, while unmatched customers from either table are retained with NULL values for columns from the missing side.
+> - **d)** A right join preserves all customers from store_customers but excludes customers that exist only in online_customers.
+>
+> **35. b** · §7
+>
+> The company wants to replace periodic file transfers with access to current data and no duplication. Delta Sharing provides secure, read-only access to shared datasets, lets recipients access the latest data, avoids extra copies and supports sharing across organizations and platforms.
+>
+> - **a)** Unity Catalog Volumes are used to govern access to non-tabular files within cloud storage. They are not designed for sharing live table data with external consumers.
+> - **b)** Delta Sharing enables organizations to securely share live data from Databricks with external recipients without copying or moving the underlying data. Recipients receive read-only access to the latest version of the shared data.
+> - **c)** Lakehouse Federation allows Databricks users to query data stored in external systems without ingesting it into Databricks. It is designed for accessing external data sources, not for sharing Databricks data with external organizations.
+> - **d)** External Locations provide governed access to cloud storage paths through Unity Catalog. They do not provide a mechanism for securely sharing live Lakehouse tables with external organizations.
+>
+> **36. b** · §1
+>
+> All-purpose compute is designed for interactive notebook development and collaborative workflows: it supports interactive notebooks, lets multiple users attach to the same compute, provides a consistent shared runtime and supports custom libraries and configuration changes. Serverless compute reduces operational overhead but uses the latest supported Databricks Runtime and a predefined set of libraries managed by Databricks; when teams need control over runtime configuration and libraries, all-purpose compute is the better fit.
+>
+> - **a)** SQL warehouses are optimized for SQL analytics and dashboard workloads rather than notebook-based ETL development.
+> - **b)** All-purpose compute is designed for interactive notebook development and collaborative workflows. Multiple users can attach to the same compute, share a consistent runtime environment, and install custom libraries required for development and testing. This makes it well suited for teams that need flexibility over runtime configuration while collaborating on ETL pipelines.
+> - **c)** Serverless compute provides a fully managed experience and automatically uses the latest supported Databricks Runtime with a predefined set of libraries. Because the team requires a shared development environment with control over library installation and configuration, all-purpose compute is the more appropriate choice.
+> - **d)** Job compute is designed for scheduled and automated workloads. It provisions dedicated compute resources for job execution and is not intended for collaborative interactive development.
+>
+> **37. c** · §5
+>
+> Git prevents pushing when the local branch is behind the remote branch, which protects other engineers' work and keeps branch history consistent. Workflow: pull the latest changes, resolve merge conflicts if necessary, commit the resolutions, push the updated branch.
+>
+> - **a)** Cluster synchronization does not affect Git branch synchronization or merge behavior.
+> - **b)** Databricks Git Folders support collaborative development workflows. Git manages concurrent changes through pull, merge, and conflict resolution mechanisms.
+> - **c)** Git prevents users from pushing changes when the remote branch contains newer commits that do not exist locally. The engineer must first pull the latest changes, resolve any merge conflicts if necessary, and then push again.
+> - **d)** Incorrect Git credentials would typically result in authentication or permission-related errors rather than a message indicating that the branch is behind the remote branch.
+>
+> **38. b** · §4
+>
+> Lakeflow Jobs supports notifications at the task level and the job level. When parallel tasks should produce a single notification based on the outcome of the whole workflow, a job-level notification avoids duplicate notifications and unnecessary orchestration tasks.
+>
+> - **a)** While this approach could produce a single notification after all tasks complete, it requires creating an additional task that performs no business processing, which the team specifically wants to avoid.
+> - **b)** Job-level notifications are triggered based on the outcome of the overall Lakeflow Job. This allows the team to receive a single notification after all parallel dashboard refresh tasks complete successfully without introducing unnecessary tasks.
+> - **c)** Embedding notification logic inside each notebook would result in multiple notifications and increase maintenance overhead.
+> - **d)** A task-level notification would generate separate notifications for individual dashboard refresh tasks rather than a single notification for the overall job.
+>
+> **39. d** · §2
+>
+> Auto Loader uses the cloudFiles source with spark.readStream to incrementally process files. cloudFiles.schemaLocation stores schema information across runs; cloudFiles.schemaEvolutionMode controls how newly detected columns are handled; failOnNewColumns makes the stream fail when unexpected new columns appear.
+>
+> - **a)** It uses spark.read instead of spark.readStream, so it does not define a streaming Auto Loader ingestion pipeline for continuously arriving files.
+> - **b)** It uses the standard JSON source instead of Auto Loader's cloudFiles source.
+> - **c)** The option names are not valid Auto Loader option names. Auto Loader options must use the cloudFiles. prefix, such as cloudFiles.format, cloudFiles.schemaLocation, and cloudFiles.schemaEvolutionMode.
+> - **d)** It uses Auto Loader with spark.readStream, .format("cloudFiles"), cloudFiles.format, cloudFiles.schemaLocation, and cloudFiles.schemaEvolutionMode set to failOnNewColumns.
+>
+> **40. c** · §2
+>
+> Streaming ingestion from Kafka uses Spark Structured Streaming with the Kafka source: spark.readStream, .format("kafka"), kafka.bootstrap.servers to identify the broker, subscribe to read a topic, and startingOffsets = "latest" to process only events arriving after the stream starts.
+>
+> - **a)** It uses the JSON source instead of the Kafka source. Kafka options such as kafka.bootstrap.servers, subscribe, and startingOffsets are used with .format("kafka").
+> - **b)** Several option names are wrong. Structured Streaming with Kafka uses kafka.bootstrap.servers, subscribe, and startingOffsets, not bootstrap.servers, topic, or startingOffset.
+> - **c)** It uses spark.readStream, the Kafka source format, the correct Kafka bootstrap server option, the subscribe option for the topic, and startingOffsets = "latest" to start from newly arriving events.
+> - **d)** startingOffsets = "earliest" causes the stream to process all available existing records in the Kafka topic from the earliest available offset. The requirement states that the pipeline should process only new events arriving after the stream starts, which requires startingOffsets = "latest".
+>
+> **41. d** · §6
+>
+> Out-of-memory issues are a common Spark bottleneck during shuffle-heavy operations such as joins, aggregations and sorts. When executors lack memory for intermediate shuffle data, Spark spills it to disk, which increases disk I/O and slows execution. Typical Spark UI symptoms: spill-to-disk, increased disk I/O, failed shuffle tasks, shuffle-related slowdowns.
+>
+> - **a)** Cluster node failures can terminate executors or interrupt workloads but do not typically cause widespread spill-to-disk activity and shuffle-related memory pressure symptoms.
+> - **b)** A large number of shuffle partitions can introduce coordination overhead but does not directly explain spill-related memory pressure and failed shuffle tasks.
+> - **c)** Task dependencies affect workflow orchestration and task sequencing rather than Spark memory usage during shuffle processing.
+> - **d)** Insufficient executor memory during shuffle-heavy processing can cause Spark to spill intermediate data to disk, increase disk I/O, and fail tasks during execution.
+>
+> **42. b, c** · §3
+>
+> Lakeflow Spark Declarative Pipelines supports several expectation patterns for tracking data quality. When records should keep flowing while quality metrics are generated, use multiple @dp.expect() decorators or @dp.expect_all() with grouped rules. Both monitor data quality without dropping records or failing the pipeline update.
+>
+> - **a)** The expectation conditions are reversed. These rules would treat invalid records as valid and valid records as invalid.
+> - **b)** Multiple @dp.expect() decorators allow separate data quality rules to be tracked independently while continuing to process all records through the pipeline.
+> - **c)** @dp.expect_all() groups multiple expectation rules together while still tracking data quality metrics and allowing records to continue processing.
+> - **d)** expect_or_warn is not a valid Lakeflow Spark Declarative Pipelines expectation decorator.
+>
+> **43. c** · §2
+>
+> Lakeflow Connect database connectors use several components for managed CDC-style ingestion. The ingestion gateway continuously reads database snapshots and change logs, captures source metadata and writes the extracted data into staging storage before downstream processing.
+>
+> - **a)** Lakeflow Jobs is used for orchestration and workflow scheduling. It is not responsible for capturing database snapshots or continuously reading database change logs.
+> - **b)** The ingestion pipeline processes data that has already been extracted and staged by the ingestion gateway. It is responsible for applying the staged data into destination Delta tables rather than continuously capturing database snapshots, change logs, and metadata from the source database.
+> - **c)** The ingestion gateway continuously captures snapshots, change logs, and metadata from the source database and writes the extracted data into staging storage.
+> - **d)** Lakeflow Spark Declarative Pipelines is used for declarative data transformation pipelines. It is not the component responsible for extracting database change data from operational systems.
+>
+> **44. b** · §5
+>
+> Declarative Automation Bundles are a native deployment framework for Databricks projects. Bundles package workspace assets together, standardize deployments, reuse the same codebase across environments and support CI/CD. They commonly manage Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, notebooks, deployment configuration and environment-specific settings. Compared to custom REST API scripting they are more maintainable, repeatable and CI/CD-friendly.
+>
+> - **a)** dbx was an earlier deployment framework from Databricks Labs, but Declarative Automation Bundles are now the recommended native deployment approach for Databricks projects.
+> - **b)** Declarative Automation Bundles provide a Databricks-native, declarative approach for packaging and deploying Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, notebooks, and related assets across environments.
+> - **c)** REST APIs provide flexibility but often result in complex and difficult-to-maintain deployment scripts across multiple environments.
+> - **d)** Terraform is commonly used for infrastructure provisioning such as workspaces, networking, and clusters, but it is less suited for project-level deployment workflows and CI/CD packaging of Databricks assets.
+>
+> **45. b** · §6
+>
+> Predictive Optimization automatically performs OPTIMIZE, VACUUM and ANALYZE for Unity Catalog managed tables. It does not automatically manage external tables because Databricks does not fully manage the underlying storage lifecycle for those tables.
+>
+> - **a)** Predictive Optimization is not limited to tables referenced by Lakeflow Jobs.
+> - **b)** Predictive Optimization supports Unity Catalog managed tables and does not automatically optimize external tables.
+> - **c)** Liquid Clustering and Predictive Optimization are separate features. Predictive Optimization does not require Liquid Clustering to operate.
+> - **d)** Partitioning is not a requirement for Predictive Optimization.
+>
+> **46. d** · §7
+>
+> ABAC policies are useful when governance rules apply across many datasets, row filtering and column masking must scale consistently, policies depend on user or data attributes, and security logic should be managed centrally instead of recreated table by table. They let governance teams define reusable policies based on governed tags and attributes.
+>
+> - **a)** Dynamic views can implement row filtering and masking logic, but governance logic must typically be managed individually for each view.
+> - **b)** Table ACLs control object-level access permissions but do not provide centralized row-level filtering or column-level masking policies across many datasets.
+> - **c)** Role-Based Access Control (RBAC) manages permissions based on user roles or groups, but it does not provide centralized attribute-driven row filtering and column masking policies across datasets.
+> - **d)** Attribute-Based Access Control (ABAC) policies allow governance teams to centrally enforce row-level filtering and column-level masking policies based on governed attributes and tags across multiple tables.
+>
+> **47. d** · §2
+>
+> JDBC ingestion inside notebooks is used when teams need custom SQL extraction logic, notebook-based transformation processing and direct connectivity to relational databases.
+>
+> - **a)** Auto Loader is designed for scalable ingestion of files from cloud object storage rather than direct relational database ingestion.
+> - **b)** COPY INTO is designed for loading files from cloud object storage into Delta tables. It does not directly connect to operational databases for extraction.
+> - **c)** Delta Sharing is designed for securely sharing existing datasets across platforms and organizations. It is not intended for extracting operational data directly from relational databases.
+> - **d)** JDBC ingestion allows Databricks notebooks to connect directly to relational databases, execute custom SQL extraction logic, and apply custom transformations within notebook.
+>
+> **48. c** · §3
+>
+> The source is an array of arrays: `[[12.1, 13.5], [14.2, 11.8]]`. `flatten(col("sensor_batches"))` first converts it into a single array `[12.1, 13.5, 14.2, 11.8]`; `explode(...)` then creates one output row per sensor reading. This pattern is common when processing nested JSON or semi-structured Bronze data into Silver.
+>
+> - **a)** explode() on the original nested array creates one row per inner array rather than one row per individual sensor reading.
+> - **b)** explode() converts array elements into separate rows, not arrays. After explode() executes, the result is no longer a nested array structure, so flatten() cannot be applied afterward. The functions are applied in the wrong order.
+> - **c)** flatten() first converts the nested array into a single array, and explode() then converts each element into a separate row.
+> - **d)** flatten() removes one level of array nesting, but the result remains a single array column rather than individual rows.
+>
+> **49. d** · §5
+>
+> A key CI/CD goal is to promote the same application through multiple environments with minimal code differences. Bundles support this with variables and target-specific overrides, so one bundle definition is reused across dev, test and prod with different values (catalog names, schema names, workspace URLs, storage locations, job parameters).
+>
+> - **a)** Maintaining separate bundles for each environment introduces duplication and increases maintenance effort because changes must be replicated across multiple bundle definitions.
+> - **b)** Using separate Git branches to manage environment-specific configuration can lead to configuration drift between environments and makes promotion workflows more difficult to manage.
+> - **c)** Manually editing configuration before deployment increases the risk of errors and makes promotions less repeatable and harder to automate.
+> - **d)** Bundle variables and target-specific overrides allow the same codebase and bundle definition to be promoted across environments while supplying different environment-specific values such as catalog names, workspace URLs, or job parameters.
+>
+> **50. d** · §1
+>
+> Unity Catalog separates cloud authentication from storage path governance. A Storage Credential defines how Unity Catalog authenticates to cloud storage (managed identity, IAM role, service principal). An External Location combines a Storage Credential with a specific cloud storage path. This centralizes authentication, lets it be reused across containers and locations, and simplifies credential rotation.
+>
+> - **a)** External Storage refers to the underlying cloud storage where data is physically stored. While Unity Catalog accesses data stored there, the storage itself does not define or manage the authentication mechanism used by Unity Catalog.
+> - **b)** Volumes provide governed access to files and directories within Unity Catalog but do not manage cloud authentication.
+> - **c)** An External Location governs access to a specific cloud storage path. It uses a Storage Credential to authenticate to cloud storage but does not define the authentication mechanism itself.
+> - **d)** A Storage Credential stores the cloud authentication mechanism used by Unity Catalog to access external cloud storage. Multiple External Locations can reference the same Storage Credential, allowing authentication to be reused across multiple containers and storage paths.
+>
+> **51. d** · §7
+>
+> Dynamic views are used when teams want to combine row-level and column-level security logic, expose a governed interface instead of direct table access, and customize query results by user or group identity. Unlike row filters or column masks, which apply directly to tables, dynamic views provide a governed abstraction layer on top of the underlying data.
+>
+> - **a)** "Security views" are not a specific Unity Catalog governance feature for implementing centralized row-level and column-level access control.
+> - **b)** Column masks can protect sensitive columns but do not provide row-level filtering logic within the same governance object.
+> - **c)** Row filters can restrict visible rows but do not provide centralized column masking logic within the same implementation layer.
+> - **d)** Dynamic views allow engineering teams to combine row-level filtering and column-level masking logic inside a single governed view that users query instead of the underlying table.
+>
+> **52. d** · §7
+>
+> Row filters are implemented in two steps: create a function that returns a Boolean, then attach it to a table with `ALTER TABLE ... SET ROW FILTER <function> ON (<column>)`. Databricks then evaluates the function for each row and returns only rows for which it evaluates to TRUE.
+>
+> - **a)** ADD ROW FILTER is not valid syntax for applying a row filter to a table.
+> - **b)** APPLY ROW FILTER is not valid Unity Catalog syntax.
+> - **c)** ENABLE ROW FILTER is not a supported SQL statement for row-level security.
+> - **d)** SET ROW FILTER is the correct syntax for attaching a row filter function to a table column. Once applied, the function is evaluated whenever users query the table.
+>
+> **53. b, c** · §4
+>
+> Run if conditions on task dependencies determine when a downstream task runs based on upstream outcomes: All succeeded (default), At least one succeeded, None failed (no upstream failed and at least one ran successfully), All done (runs once all upstream tasks finish, whatever the outcome), At least one failed, All failed. Here build_silver_customers succeeded, build_silver_orders failed and build_gold_sales still ran. That can happen with At least one succeeded or All done.
+>
+> - **a)** With All failed, the Gold task would execute only if all upstream Silver tasks failed.
+> - **b)** At least one succeeded allows the Gold task to execute when at least one upstream dependency succeeds, even if another dependency fails.
+> - **c)** All done allows the Gold task to execute once all upstream tasks finish execution, regardless of whether they succeeded or failed.
+> - **d)** With All succeeded, the Gold task would execute only if both Silver tasks completed successfully.
+>
+> **54. d** · §3
+>
+> approx_count_distinct() is used when an approximate estimate of unique values is acceptable and performance matters more than exact precision. Compared to an exact distinct count it reduces shuffle overhead, lowers memory usage and improves aggregation performance on very large datasets.
+>
+> - **a)** count_distinct() performs an exact distinct count rather than an approximate distinct count. However approx_count_distinct() estimates the number of unique values while reducing resource usage and improving performance compared to a full exact distinct count.
+> - **b)** This syntax resembles SQL-style aggregation logic and is not the correct PySpark DataFrame aggregation function for this use case.
+> - **c)** count() returns the total number of rows rather than the number of unique customers.
+> - **d)** approx_count_distinct() estimates the number of unique values while reducing resource usage and improving performance compared to a full exact distinct count.
+>
+> **55. b** · §6
+>
+> Broadcast joins suit a very large table joined with a much smaller lookup or dimension table. Instead of shuffling both tables, Spark broadcasts the smaller table to all executors, which reduces network shuffle, shuffle read/write and stage execution time.
+>
+> - **a)** OPTIMIZE improves file layout and compaction but does not specifically reduce shuffle operations caused by the join strategy.
+> - **b)** Broadcast joins send the small lookup table to all executors, avoiding large shuffle operations during the join and improving performance.
+> - **c)** Liquid Clustering improves data organization and query performance for Delta tables but does not directly eliminate shuffle operations during joins.
+> - **d)** Increasing shuffle partitions may change task parallelism but does not eliminate shuffle operations during the join.
