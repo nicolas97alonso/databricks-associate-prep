@@ -64,7 +64,7 @@ ALTER TABLE sales ALTER COLUMN email SET MASK mask_email;
 > [!warning] Exam trap: syntax
 > - Row filter: `ALTER TABLE t SET ROW FILTER f ON (col)`, set on the **table**, with `ON (columns)`.
 > - Column mask: `ALTER TABLE t ALTER COLUMN c SET MASK f`, set on the **column**, no `ON`. Not `SET MASK f ON (c)`, not `MODIFY COLUMN`, not `SET DEFAULT`.
-> - Group check: **`is_account_group_member('group')`** (account-level groups, the one to use with UC). `is_member()` checks workspace-local groups. There is no `is_user_group_member()`.
+> - Group check: **`is_account_group_member('group')`** (account-level groups, the one to use with UC). `is_member()` checks workspace-local groups and account groups assigned to the workspace; `is_account_group_member()` checks account-level membership and is preferred for UC. There is no `is_user_group_member()`.
 
 ### 3. ABAC policies
 
