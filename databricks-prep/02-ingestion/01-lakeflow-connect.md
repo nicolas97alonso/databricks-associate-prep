@@ -45,12 +45,12 @@ Traditional ingestion = a **patchwork** of tools per source → operational over
 
 | Method | What it does | Keyword |
 |--------|--------------|---------|
-| **Batch** | Re-processes **all records every run** | Simple, historical loads |
-| **Incremental Batch** | Detects **new** records, **skips already-ingested** | Idempotent |
+| **Batch** | Processes a bounded dataset; can be **full refresh or incremental** | Simple, historical loads |
+| **Incremental Batch** | Processes **new or changed** records since the previous successful load; tracking and idempotency depend on implementation | Idempotent |
 | **Streaming** | Continuously loads rows as generated, near real-time | Kafka, Kinesis, Pub/Sub, Pulsar |
 
 - **Micro-batch** = processes small batches at short, frequent intervals (balance of latency vs efficiency).
-- Streaming techniques: `spark.readStream` (Auto Loader, continuous trigger) or Declarative Pipelines (continuous mode).
+- Streaming techniques: `spark.readStream` (Auto Loader, micro-batch or AvailableNow trigger) or Declarative Pipelines (continuous mode).
 - Ways to read into Bronze: `spark.read` (batch), `spark.readStream` (streaming), `COPY INTO`, **Auto Loader**, **Kafka**.
 
 **Recommended destination for ingested data = a Unity Catalog catalog + schema** (UC-governed tables/volumes), **not the DBFS root**. See [[01-platform/01-architecture-delta-uc#UC tables & Delta Lake|UC tables & Delta Lake]].
@@ -99,13 +99,15 @@ Adds two elements for **private / on-prem** databases:
 > [!warning] Exam trap
 > **Ingestion Gateway purpose = connect to the source database** and extract its data (not BI reports, not storing tables, not permissions).
 
-**Change Tracking vs CDC** (how the database connector reads changes):
+**Change Tracking vs CDC — Microsoft SQL Server connector specifically** (not a universal rule for other databases):
 
 | Source table | Uses |
 |---|---|
-| **has a primary key** | **Change Tracking (CT)** |
+| **has a primary key** | **Change Tracking (CT) recommended** |
 | **no primary key** | **CDC** |
 | both CT and CDC enabled | **Change Tracking** |
+
+CT returns the latest changed row per key between reads; CDC is preferable when every intermediate change must be retained. [SQL Server connector concepts](https://learn.microsoft.com/en-us/azure/databricks/ingestion/lakeflow-connect/sql-server-concepts).
 
 > [!warning] Exam trap: database → Lakeflow Connect, files → Auto Loader
 > Continuous inserts/updates/deletes from an operational database (SQL Server, PostgreSQL…) with little custom code → **Lakeflow Connect database connector** (managed). **Auto Loader reads files** in cloud storage only; it has no JDBC source.
