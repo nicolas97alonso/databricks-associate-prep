@@ -68,7 +68,7 @@ df.write.mode("overwrite").saveAsTable("main.silver.orders")
 - `left` keeps every row of `a` (NULLs where no match); `right` keeps every row of `b` (`a.join(b, ..., "right")` = keep all of `b`); `full` keeps every row of both; `inner` drops unmatched rows.
 - `left_semi` returns the rows of `a` that **have** a match in `b`; `left_anti` returns the rows of `a` that have **no** match. Both return only the columns of `a`.
 - `a.crossJoin(b)` = every combination; rows = rows(a) × rows(b).
-- **Broadcast join**: a small dimension above `spark.sql.autoBroadcastJoinThreshold` (**default 10 MB**) → SortMergeJoin, both sides shuffled. Fix: `fact.join(F.broadcast(dim), "product_id")` or raise the threshold. **`-1` disables** automatic broadcast.
+- **Broadcast join**: a dimension above `spark.sql.autoBroadcastJoinThreshold` (Apache Spark default **10 MB**) may use a shuffle join rather than broadcast. Databricks AQE separately uses `spark.databricks.adaptive.autoBroadcastJoinThreshold` (documented default **30 MB**) for runtime conversion; inspect the effective configuration and query plan. Fix: `fact.join(F.broadcast(dim), "product_id")` or raise the threshold. **`-1` disables** automatic broadcast.
 
 | | Matches columns | Duplicates |
 |---|---|---|
@@ -94,7 +94,7 @@ SQL set operators: `INTERSECT` = rows in both queries; `EXCEPT` (synonym `MINUS`
 
 ```python
 from pyspark.sql import Window
-w = Window.partitionBy("order_id").orderBy(F.col("updated_at").desc())
+w = Window.partitionBy("order_id").orderBy(F.col("updated_at").desc(), F.col("event_id").desc())  # stable tie-breaker
 df.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
 ```
 
@@ -102,7 +102,7 @@ df.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
 |---|---|
 | `distinct()` | only **fully identical** rows |
 | `dropDuplicates(["k"])` | all but one row per key, **which one is not guaranteed** (also after `orderBy`) |
-| `row_number()` over a window, `rn = 1` | all but the **chosen** row per key (the only reliable "latest row") |
+| `row_number()` over a window, `rn = 1` | all but the **chosen** row per key (deterministic only if ordering breaks ties; choose a source sequence or stable unique event ID) |
 | `groupBy("k")` | loses the other columns |
 
 ### Aggregate and describe
